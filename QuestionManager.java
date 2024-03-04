@@ -68,6 +68,7 @@ class Question implements Serializable{
     public String getUserAnswer() {
         return userAnswer;
     }
+
 }
 
 // QuestionManager 类用于管理问题，包括添加、修改、删除和列出问题等功能
@@ -77,12 +78,16 @@ public class QuestionManager {
     private List<Question> questions;
     private static Scanner scanner = new Scanner(System.in);
 
+    public List<Question> getQuestions() {
+        return questions;
+    }
+
     public QuestionManager() {
         questions = new ArrayList<>();
 
     }
     // 从文件加载问题
-    private void loadQuestionsFromFile() {
+    public void loadQuestionsFromFile() {
         try (ObjectInputStream inputStream = new ObjectInputStream(new FileInputStream("questions.dat"))) {
             questions = (List<Question>) inputStream.readObject();
         } catch (IOException | ClassNotFoundException e) {
