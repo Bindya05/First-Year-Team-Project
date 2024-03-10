@@ -1,3 +1,6 @@
+import java.io.FileWriter;
+import java.io.IOException;
+import java.io.PrintWriter;
 import java.io.Serializable;
 import java.util.Objects;
 import java.util.Scanner;
@@ -20,6 +23,7 @@ public class Multi_user implements Serializable {
         this.firstname = firstname;
         this.lastname = lastname;
         this.birthday = birthday;
+        storeUsername(this.firstname, this.lastname, this.birthday);
     }
 
     private static boolean isValidString(String name) {
@@ -36,7 +40,7 @@ public class Multi_user implements Serializable {
         return true;
     }
 
-    // use
+    //
     public static Multi_user getInstance(String username) {
         // Nothing in - leave right away
         if (username == null) return null;
@@ -58,6 +62,16 @@ public class Multi_user implements Serializable {
         // Finally, safe to create a Multi_user object
         return new Multi_user(elements[0].toUpperCase(), elements[1].toUpperCase(), elements[2]);
     }
+
+    public static void storeUsername(String firstname, String lastname, String birthday) {
+        try (PrintWriter writer = new PrintWriter("username.txt")) {
+            writer.println(firstname + " " + lastname + " " + birthday);
+        } catch (IOException e) {
+            System.out.println("Can't store it in username.txt.");
+        }
+    }
+
+
 
     @Override
     public String toString() {
