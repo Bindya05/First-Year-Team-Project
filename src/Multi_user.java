@@ -60,7 +60,7 @@ public class Multi_user implements Serializable {
             return null;
 
         // Finally, safe to create a Multi_user object
-        return new Multi_user(elements[0].toUpperCase(), elements[1].toUpperCase(), elements[2]);
+        return new Multi_user(capitalizeFirstLetter(elements[0]), capitalizeFirstLetter(elements[1]), elements[2]);
     }
 
     public static void storeUsername(String firstname, String lastname, String birthday) {
@@ -71,7 +71,11 @@ public class Multi_user implements Serializable {
         }
     }
 
-
+    // method to capitalize the first letter in firstname and lastname
+    public static String capitalizeFirstLetter(String str) {
+        if (str == null || str.isEmpty()) return null;
+        return str.substring(0, 1).toUpperCase() + str.substring(1);
+    }
 
     @Override
     public String toString() {
