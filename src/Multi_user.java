@@ -1,4 +1,3 @@
-import java.io.FileWriter;
 import java.io.IOException;
 import java.io.PrintWriter;
 import java.io.Serializable;
@@ -6,19 +5,13 @@ import java.util.Objects;
 import java.util.Scanner;
 
 public class Multi_user implements Serializable {
-
+    // create a Scanner object to get user's input
     static Scanner myScanner = new Scanner(System.in);
     private String firstname;
     private String lastname;
     private String birthday;
 
-    public static void main(String[] args) {
-        System.out.println("Please enter your name and date of birth (month and day) with space. eg. \"Everest Tian 1123\"");
-        String username = myScanner.nextLine();
-        getInstance(username);
-    }
-
-    // constructor
+    // constructor of Multi_user class
     private Multi_user(String firstname, String lastname, String birthday) {
         this.firstname = firstname;
         this.lastname = lastname;
@@ -26,42 +19,105 @@ public class Multi_user implements Serializable {
         storeUsername(this.firstname, this.lastname, this.birthday);
     }
 
-    private static boolean isValidString(String name) {
-        if (name == null) return false;
 
-        /* Checking whether each character is in the "A-Z" or "a-z" range,
-           and return false immediately as soon as the first character
-           out of this range is detected. */
-        for (char c : name.toCharArray()) {
-            if (!(((c >= 65) && (c <= 90)) || ((c >= 97) && (c <= 122)))) {
-                return false;
+    private static Multi_user getInstance() {
+
+        // capitalize the first name and last name and assign them to the variables
+        String firstname = capitalizeFirstLetter(validName()[0]);
+        String lastname = capitalizeFirstLetter(validName()[1]);
+        // assign birthday to a variable
+        String birthday = validBirthday();
+        // safe to create a Multi_user object
+        return new Multi_user(firstname, lastname, birthday);
+    }
+
+
+    private static String[] validName() {
+        // initialize the array
+        String[] elements = new String[2];
+        // variable to store whether name is invalid
+        boolean validNameInput = false;
+        // continue entering when name is invalid
+        do {
+            try {
+                // prompt to enter the name with example
+                System.out.println("Please enter your name with space. \n eg. \"Everest Tian\"");
+
+                // get use's input from keyboard
+                String name = myScanner.nextLine();
+
+                // throw an exception when name input is empty
+                if (name.isEmpty()) throw new IllegalArgumentException();
+
+                // Removing all whitespaces at the beginning and the end of the string
+                name = name.trim();
+
+                // Get all substrings separated by whitespaces
+                elements = name.split("\\s+");
+
+                // The maximum number of part a name contains is 3
+                if (elements.length != 2) throw new IllegalArgumentException();
+
+                // iterate every part of the name
+                for (String word : elements) {
+
+                    // every word of name should contain no more than 20 words
+                    if (word.length() >= 20) throw new IllegalArgumentException();
+
+                    // iterate every character in name
+                    for (int i = 0; i < word.length(); i++) {
+                        char c = word.charAt(i);
+
+                        /* Checking whether each character is in the "A-Z" or "a-z" range,
+                           and return false immediately as soon as the first character
+                           out of this range is detected. */
+                        if (!(((c >= 65) && (c <= 90)) || ((c >= 97) && (c <= 122))))
+                            throw new IllegalArgumentException();
+                    }
+                }
+                validNameInput = true;
+            } // catch exception when input is empty
+            catch (IllegalArgumentException e) {
+                System.out.println("The input of username cannot be empty or more than 32 words each part, please type in again.");
+            } // catch other exception
+            catch (Exception e) {
+                System.out.println("Something else went wrong.");
             }
-        }
-        return true;
+
+        } while (!validNameInput);
+        return elements;
     }
 
-    //
-    public static Multi_user getInstance(String username) {
-        // Nothing in - leave right away
-        if (username == null) return null;
+    private static String validBirthday() {
+        String dateOfBirth = null;
+        boolean validBirthdayInput = false;
+        do {
+            try {
+                // prompt to enter the date of birth with example
+                System.out.println("Please enter your date of birth (month and day) \n eg. \"0908\".");
 
-        // Removing all whitespaces at the beginning and the end of the string
-        username = username.trim();
+                // get use's input from keyboard
+                dateOfBirth = myScanner.nextLine();
 
-        // Get all substrings separated by whitespaces
-        String[] elements = username.split("\\s+");
+                // throw an exception when name input is empty
+                if (dateOfBirth.length() != 4) throw new IllegalArgumentException();
 
-        if (elements.length != 3) return null;
+                // Removing all whitespaces at the beginning and the end of the string
+                dateOfBirth = dateOfBirth.trim();
 
-        // Both firstname and lastname must be valid strings,
-        // and each of them must contain fewer than 32 characters
-        if (!isValidString(elements[0]) || !isValidString(elements[1]) ||
-                elements[0].length() > 32 || elements[1].length() > 32 || elements[2].length() > 4)
-            return null;
+                validBirthdayInput = true;
 
-        // Finally, safe to create a Multi_user object
-        return new Multi_user(capitalizeFirstLetter(elements[0]), capitalizeFirstLetter(elements[1]), elements[2]);
+                // catch exception when input is empty or invalid
+            } catch (IllegalArgumentException e) {
+                System.out.println("The input of date of birth cannot be empty and should be 4 digits.");
+            } catch (Exception e) {
+                System.out.println("Something else went wrong.");
+            }
+
+        } while (!validBirthdayInput);
+        return dateOfBirth;
     }
+
 
     public static void storeUsername(String firstname, String lastname, String birthday) {
         try (PrintWriter writer = new PrintWriter("username.txt")) {
@@ -92,6 +148,7 @@ public class Multi_user implements Serializable {
 
 
 }
+
 
 
 
