@@ -4,7 +4,7 @@ import java.io.Serializable;
 import java.util.Objects;
 import java.util.Scanner;
 
-public class Multi_user implements Serializable {
+public class Multi_user {
     // create a Scanner object to get user's input
     static Scanner myScanner = new Scanner(System.in);
     private String firstname;
@@ -22,9 +22,12 @@ public class Multi_user implements Serializable {
 
     private static Multi_user getInstance() {
 
+        // create an array save the value of name returned by validName()
+        String[] fullName = validName();
+
         // capitalize the first name and last name and assign them to the variables
-        String firstname = capitalizeFirstLetter(validName()[0]);
-        String lastname = capitalizeFirstLetter(validName()[1]);
+        String firstname = capitalizeFirstLetter(fullName[0]);
+        String lastname = capitalizeFirstLetter(fullName[1]);
         // assign birthday to a variable
         String birthday = validBirthday();
         // safe to create a Multi_user object
@@ -135,7 +138,7 @@ public class Multi_user implements Serializable {
 
     @Override
     public String toString() {
-        return firstname + "" + lastname + "" + birthday;
+        return firstname + " " + lastname + " " + birthday;
     }
 
     @Override
