@@ -1,9 +1,13 @@
 import java.io.IOException;
 import java.io.PrintWriter;
-import java.io.Serializable;
 import java.util.Objects;
 import java.util.Scanner;
 
+/**
+ * This class represents multi-user. It has methods relating to save username which consists of full name and date of birth(money and day).
+ *
+ * @author Everest Tian(Yueran Tian)
+ */
 public class Multi_user {
     // create a Scanner object to get user's input
     static Scanner myScanner = new Scanner(System.in);
@@ -11,6 +15,12 @@ public class Multi_user {
     private String lastname;
     private String birthday;
 
+    /**
+     * This constructor sets all the internal fields
+     * @param firstname represents the first name of user
+     * @param lastname represents the last name of user
+     * @param birthday represents the date of birth(month and day).
+     */
     // constructor of Multi_user class
     private Multi_user(String firstname, String lastname, String birthday) {
         this.firstname = firstname;
@@ -19,13 +29,17 @@ public class Multi_user {
         storeUsername(this.firstname, this.lastname, this.birthday);
     }
 
-
+    /**
+     * This method gets valid information by calling other relating methods to process users' input
+     * @return a valid data to constructor to create instance of this class
+     */
+    // method to create Multi_user instances
     private static Multi_user getInstance() {
 
         // create an array save the value of name returned by validName()
         String[] fullName = validName();
 
-        // capitalize the first name and last name and assign them to the variables
+        // capitalize the first letter in first name and last name and assign them to the variables
         String firstname = capitalizeFirstLetter(fullName[0]);
         String lastname = capitalizeFirstLetter(fullName[1]);
         // assign birthday to a variable
@@ -34,7 +48,14 @@ public class Multi_user {
         return new Multi_user(firstname, lastname, birthday);
     }
 
-
+    /**
+     * This method checks if the name input is valid and splits it into elements in an array.
+     * The name should be two parts, first name and last name and when given invalid or empty input,
+     * it will prompt user to input again.
+     *
+     * @return a string array comprised of first name and last name.
+     */
+    // method to get user's input and check if valid
     private static String[] validName() {
         // initialize the array
         String[] elements = new String[2];
@@ -58,7 +79,7 @@ public class Multi_user {
                 // Get all substrings separated by whitespaces
                 elements = name.split("\\s+");
 
-                // The maximum number of part a name contains is 3
+                // A name should have two substrings
                 if (elements.length != 2) throw new IllegalArgumentException();
 
                 // iterate every part of the name
@@ -88,12 +109,21 @@ public class Multi_user {
             }
 
         } while (!validNameInput);
+        // return an array in which first element is first name and second one is last name
         return elements;
     }
 
+    /**
+     * This method checks whether the birthday input is valid and not empty.
+     *
+     * @return a string of date of birth(month and day)
+     */
+    // method to check if birth of date is valid
     private static String validBirthday() {
+        // variable to store whether data of birth is invalid
         String dateOfBirth = null;
         boolean validBirthdayInput = false;
+        // continue entering when birthday is invalid
         do {
             try {
                 // prompt to enter the date of birth with example
@@ -102,7 +132,7 @@ public class Multi_user {
                 // get use's input from keyboard
                 dateOfBirth = myScanner.nextLine();
 
-                // throw an exception when name input is empty
+                // throw an exception when birthday input is empty
                 if (dateOfBirth.length() != 4) throw new IllegalArgumentException();
 
                 // Removing all whitespaces at the beginning and the end of the string
@@ -121,8 +151,15 @@ public class Multi_user {
         return dateOfBirth;
     }
 
-
+    /**
+     * This method saves username to the "username.txt" file when creating instance objects.
+     * @param firstname represents the first name of user
+     * @param lastname represents the last name of user
+     * @param birthday represents the date of birth(month and day)
+     */
+    // method to save the inputs of name and birthday to a file called "username.txt"
     public static void storeUsername(String firstname, String lastname, String birthday) {
+        // write the username to the file
         try (PrintWriter writer = new PrintWriter("username.txt")) {
             writer.println(firstname + " " + lastname + " " + birthday);
         } catch (IOException e) {
@@ -130,17 +167,30 @@ public class Multi_user {
         }
     }
 
+    /**
+     * This method is used to capitalize the first letter
+     * @param str represents the words whose first letter needs to be capitalized
+     * @return the string with first letter capitalized
+     */
     // method to capitalize the first letter in firstname and lastname
     public static String capitalizeFirstLetter(String str) {
-        if (str == null || str.isEmpty()) return null;
         return str.substring(0, 1).toUpperCase() + str.substring(1);
     }
 
+    /**
+     * This method overrides the toString method with the human-readable version of an instance object
+     * @return the human-readable information of users
+     */
     @Override
     public String toString() {
         return firstname + " " + lastname + " " + birthday;
     }
 
+    /**
+     * This method overrides the equal method when using "=="
+     * @param o represents the object to compare
+     * @return whether two objects are the same
+     */
     @Override
     public boolean equals(Object o) {
         if (this == o) return true;
@@ -149,6 +199,14 @@ public class Multi_user {
         return Objects.equals(firstname, username.firstname) && Objects.equals(lastname, username.lastname) && Objects.equals(birthday, username.birthday);
     }
 
+    /**
+     * This method overrides the hashCode method
+     * @return the hash code depending on three attributes
+     */
+    @Override
+    public int hashCode() {
+        return Objects.hash(firstname, lastname, birthday);
+    }
 
 }
 
