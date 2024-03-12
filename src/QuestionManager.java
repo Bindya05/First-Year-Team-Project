@@ -16,7 +16,7 @@ public class QuestionManager {
         questions = new ArrayList<>();
 
     }
-    // 从文件加载问题 load question from file
+    //  load question from file
     public void loadQuestionsFromFile() {
         try (ObjectInputStream inputStream = new ObjectInputStream(new FileInputStream("questions.dat"))) {
             questions = (List<Question>) inputStream.readObject();
@@ -25,7 +25,7 @@ public class QuestionManager {
         }
     }
 
-    // 将问题保存到文件 save question to file
+    //  save question to file
     private void saveQuestionsToFile() {
         try (ObjectOutputStream outputStream = new ObjectOutputStream(new FileOutputStream("questions.dat"))) {
             outputStream.writeObject(questions);
@@ -33,7 +33,7 @@ public class QuestionManager {
             e.printStackTrace();
         }
     }
-    // 添加问题 add question
+    //  add question
     public void addQuestion() {
         System.out.print("Enter question text: ");
         String questionText = scanner.nextLine();
@@ -98,7 +98,7 @@ public class QuestionManager {
         questions.add(newQuestion);
         System.out.println("Question added successfully.");
     }
-    // 修改问题 modify question
+    //  modify question
     public void modifyQuestion() {
         if (questions.isEmpty()) {
             System.out.println("No questions available to modify.");
@@ -142,7 +142,7 @@ public class QuestionManager {
         System.out.println("Question modified successfully.");
     }
 
-    // 删除问题 remove question
+    //  remove question
     public void removeQuestion() {
         if (questions.isEmpty()) {
             System.out.println("No questions available to remove.");
@@ -161,7 +161,7 @@ public class QuestionManager {
         System.out.println("Question removed successfully.");
     }
 
-    // 列出所有问题 list all questions
+    //  list all questions
     public void listQuestions() {
         if (questions.isEmpty()) {
             System.out.println("No questions available.");
