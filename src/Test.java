@@ -51,6 +51,9 @@ public class Test {
                 System.out.println("Correct Answer(s): " + incorrectQuestion.getCorrectAnswers());
             }
         }
+
+        //Matthew: Adding my own test code for the Paper quiz generation here ;P
+        PenAndPaperGenerator.GeneratePaperQuiz(questionManager);
     }
 
     private String getUserAnswer(Question question) {
