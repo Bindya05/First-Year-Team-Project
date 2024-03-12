@@ -185,6 +185,7 @@ public class QuestionManager {
             System.out.println("3. Remove Question");
             System.out.println("4. List Questions");
             System.out.println("5. Exit and sava questions");
+            System.out.println("6. Generate Paper Quiz");
             System.out.print("Enter your choice: ");
             int choice = scanner.nextInt();
             scanner.nextLine(); // consume newline
@@ -207,6 +208,10 @@ public class QuestionManager {
                     System.out.println("Exiting...");
                     System.exit(0);
                     break;
+                case 6:
+                    PenAndPaperGenerator.GeneratePaperQuiz(questionManager);
+                    break;
+
                 default:
                     System.out.println("Invalid choice. Please enter a number between 1 and 5.");
             }
