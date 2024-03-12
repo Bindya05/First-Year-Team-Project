@@ -1,3 +1,4 @@
+package src;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
@@ -68,17 +69,17 @@ public class Test {
     }
 
     private boolean isAnswerCorrect(Question question, String userAnswerInput) {
-        // 使用正则表达式来匹配用户输入的数字和逗号，忽略大小写和空格
+
         String[] userAnswersArray = userAnswerInput.split("\\s*,\\s*");
         List<String> userAnswers = new ArrayList<>(Arrays.asList(userAnswersArray));
 
-        // 将用户答案转换为小写，并去除空格
+
         List<String> processedUserAnswers = new ArrayList<>();
         for (String userAnswer : userAnswers) {
             processedUserAnswers.add(userAnswer.toLowerCase().trim());
         }
 
-        // 检查用户答案是否包含所有正确答案
+
         return processedUserAnswers.containsAll(question.getCorrectAnswers());
     }
 

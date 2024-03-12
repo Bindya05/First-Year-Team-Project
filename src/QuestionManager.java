@@ -1,78 +1,8 @@
+package src;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Scanner;
 import java.io.*;
-// Question 类用于表示问题对象
-class Question implements Serializable{
-    private String questionText;
-    private List<String> options;
-    private List<String> correctAnswers;
-    private String userAnswer;
-
-    public Question(String questionText, List<String> options, List<String> correctAnswers) {
-        this.questionText = questionText;
-        this.options = options;
-        this.correctAnswers = correctAnswers;
-        this.userAnswer = "";
-    }
-
-    // 添加问题选项
-    public void addOption(String option) {
-        options.add(option);
-    }
-
-    // 修改问题选项
-    public void modifyOption(int index, String newOption) {
-        if (index >= 0 && index < options.size()) {
-            options.set(index, newOption);
-        }
-    }
-
-    // 删除问题选项
-    public void removeOption(int index) {
-        if (index >= 0 && index < options.size()) {
-            options.remove(index);
-        }
-    }
-
-    public void setQuestionText(String questionText) {
-        this.questionText = questionText;
-    }
-
-    // 添加正确答案
-    public void addCorrectAnswer(String answer) {
-        correctAnswers.add(answer);
-    }
-
-    // 修改用户答案
-    public void setUserAnswer(String answer) {
-        userAnswer = answer;
-    }
-
-    // 获取问题文本
-    public String getQuestionText() {
-        return questionText;
-    }
-
-    // 获取问题选项
-    public List<String> getOptions() {
-        return options;
-    }
-
-    // 获取正确答案
-    public List<String> getCorrectAnswers() {
-        return correctAnswers;
-    }
-
-    // 获取用户答案
-    public String getUserAnswer() {
-        return userAnswer;
-    }
-
-}
-
-// QuestionManager 类用于管理问题，包括添加、修改、删除和列出问题等功能
-
 
 public class QuestionManager {
     private List<Question> questions;
@@ -86,7 +16,7 @@ public class QuestionManager {
         questions = new ArrayList<>();
 
     }
-    // 从文件加载问题
+    //  load question from file
     public void loadQuestionsFromFile() {
         try (ObjectInputStream inputStream = new ObjectInputStream(new FileInputStream("questions.dat"))) {
             questions = (List<Question>) inputStream.readObject();
@@ -95,7 +25,7 @@ public class QuestionManager {
         }
     }
 
-    // 将问题保存到文件
+    //  save question to file
     private void saveQuestionsToFile() {
         try (ObjectOutputStream outputStream = new ObjectOutputStream(new FileOutputStream("questions.dat"))) {
             outputStream.writeObject(questions);
@@ -103,7 +33,7 @@ public class QuestionManager {
             e.printStackTrace();
         }
     }
-    // 添加问题
+    //  add question
     public void addQuestion() {
         System.out.print("Enter question text: ");
         String questionText = scanner.nextLine();
@@ -168,7 +98,7 @@ public class QuestionManager {
         questions.add(newQuestion);
         System.out.println("Question added successfully.");
     }
-    // 修改问题
+    //  modify question
     public void modifyQuestion() {
         if (questions.isEmpty()) {
             System.out.println("No questions available to modify.");
@@ -212,7 +142,7 @@ public class QuestionManager {
         System.out.println("Question modified successfully.");
     }
 
-    // 删除问题
+    //  remove question
     public void removeQuestion() {
         if (questions.isEmpty()) {
             System.out.println("No questions available to remove.");
@@ -231,7 +161,7 @@ public class QuestionManager {
         System.out.println("Question removed successfully.");
     }
 
-    // 列出所有问题
+    //  list all questions
     public void listQuestions() {
         if (questions.isEmpty()) {
             System.out.println("No questions available.");
