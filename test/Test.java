@@ -5,6 +5,7 @@ import java.util.Scanner;
 import src.Question;
 import src.QuestionManager;
 import src.PenAndPaperGenerator;
+import src.Quiz;
 
 /**
  * This class represents a test session where questions are presented to the user and scored.
@@ -28,85 +29,17 @@ public class Test {
      * Presents questions to the user, collects answers, and computes the score.
      */
     public void startTest() {
-        List<Question> questions = questionManager.getQuestions();
-        int score = 0;
-        List<Question> incorrectQuestions = new ArrayList<>();
-
         System.out.println("Welcome to the Test!");
 
-        for (Question question : questions) {
-            System.out.println(question.getQuestionText());
-            List<String> options = question.getOptions();
-
-            // Display options
-            for (int i = 0; i < options.size(); i++) {
-                System.out.println((i + 1) + ". " + options.get(i));
-            }
-
-            // Get user's answer
-            String userAnswer = getUserAnswer(question);
-
-            // Check if user's answer is correct
-            if (isAnswerCorrect(question, userAnswer)) {
-                System.out.println("Correct!");
-                score++;
-            } else {
-                System.out.println("Incorrect!");
-                incorrectQuestions.add(question);
-            }
-        }
-
-        System.out.println("Test completed! Your score: " + score + "/" + questions.size());
-        if (!incorrectQuestions.isEmpty()) {
-            System.out.println("Incorrect Questions:");
-            for (Question incorrectQuestion : incorrectQuestions) {
-                System.out.println("Question: " + incorrectQuestion.getQuestionText());
-                System.out.println("Options: " + incorrectQuestion.getOptions());
-                System.out.println("Correct Answer(s): " + incorrectQuestion.getCorrectAnswers());
-            }
-        }
 
         //Matthew: Adding my own test code for the Paper quiz generation here ;P
         PenAndPaperGenerator.GeneratePaperQuiz(questionManager);
     }
 
 
-    /**
-     * Retrieves the user's answer for a given question.
-     * @param question The question for which the user's answer is requested.
-     * @return The user's answer as a String.
-     */
-    private String getUserAnswer(Question question) {
-        if (question.getCorrectAnswers().size() == 1) {
-            // For single-choice and free response questions
-            System.out.print("Enter your answer: ");
-        } else {
-            // For multiple-choice questions
-            System.out.print("Enter your answer(s) separated by commas (e.g., 1,2): ");
-        }
-        return scanner.nextLine();
-    }
-
-    /**
-     * Checks if the user's answer for a given question is correct.
-     * @param question The question to check.
-     * @param userAnswerInput The user's answer input as a String.
-     * @return true if the user's answer is correct, otherwise false.
-     */
-    private boolean isAnswerCorrect(Question question, String userAnswerInput) {
-
-        String[] userAnswersArray = userAnswerInput.split("\\s*,\\s*");
-        List<String> userAnswers = new ArrayList<>(Arrays.asList(userAnswersArray));
 
 
-        List<String> processedUserAnswers = new ArrayList<>();
-        for (String userAnswer : userAnswers) {
-            processedUserAnswers.add(userAnswer.toLowerCase().trim());
-        }
 
-
-        return processedUserAnswers.containsAll(question.getCorrectAnswers());
-    }
 
 
     /**
