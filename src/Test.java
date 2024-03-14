@@ -4,16 +4,28 @@ import java.util.Arrays;
 import java.util.List;
 import java.util.Scanner;
 
+
+/**
+ * This class represents a test session where questions are presented to the user and scored.
+ */
 public class Test {
     private QuestionManager questionManager;
     private Scanner scanner;
 
+    /**
+     * Constructs a Test object.
+     * Initializes the QuestionManager and Scanner, and loads questions from file.
+     */
     public Test() {
         questionManager = new QuestionManager();
         scanner = new Scanner(System.in);
         questionManager.loadQuestionsFromFile();
     }
 
+    /**
+     * Starts the test session.
+     * Presents questions to the user, collects answers, and computes the score.
+     */
     public void startTest() {
         List<Question> questions = questionManager.getQuestions();
         int score = 0;
@@ -57,6 +69,12 @@ public class Test {
         PenAndPaperGenerator.GeneratePaperQuiz(questionManager);
     }
 
+
+    /**
+     * Retrieves the user's answer for a given question.
+     * @param question The question for which the user's answer is requested.
+     * @return The user's answer as a String.
+     */
     private String getUserAnswer(Question question) {
         if (question.getCorrectAnswers().size() == 1) {
             // For single-choice and free response questions
@@ -68,6 +86,12 @@ public class Test {
         return scanner.nextLine();
     }
 
+    /**
+     * Checks if the user's answer for a given question is correct.
+     * @param question The question to check.
+     * @param userAnswerInput The user's answer input as a String.
+     * @return true if the user's answer is correct, otherwise false.
+     */
     private boolean isAnswerCorrect(Question question, String userAnswerInput) {
 
         String[] userAnswersArray = userAnswerInput.split("\\s*,\\s*");
@@ -84,6 +108,10 @@ public class Test {
     }
 
 
+    /**
+     * The main method to start the test.
+     * @param args Command-line arguments (not used).
+     */
     public static void main(String[] args) {
         Test test = new Test();
         test.startTest();

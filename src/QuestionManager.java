@@ -4,14 +4,25 @@ import java.util.List;
 import java.util.Scanner;
 import java.io.*;
 
+/**
+ * This class manages a collection of questions, allowing addition, modification, and removal of questions.
+ * It also provides functionality to list all questions and save/load them to/from a file.
+ */
 public class QuestionManager {
     private List<Question> questions;
     private static Scanner scanner = new Scanner(System.in);
 
+    /**
+     * Retrieves the list of questions.
+     * @return The list of questions.
+     */
     public List<Question> getQuestions() {
         return questions;
     }
 
+    /**
+     * Constructs a QuestionManager object with an empty list of questions.
+     */
     public QuestionManager() {
         questions = new ArrayList<>();
 
@@ -173,6 +184,10 @@ public class QuestionManager {
         }
     }
 
+    /**
+     * The main method to run the Question Manager program.
+     * @param args Command-line arguments (not used).
+     */
 
     public static void main(String[] args) {
         QuestionManager questionManager = new QuestionManager();
