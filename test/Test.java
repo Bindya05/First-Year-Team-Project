@@ -1,8 +1,3 @@
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.List;
-import java.util.Scanner;
-import src.Question;
 import src.QuestionManager;
 import src.PenAndPaperGenerator;
 import src.Quiz;
@@ -12,7 +7,7 @@ import src.Quiz;
  */
 public class Test {
     private QuestionManager questionManager;
-    private Scanner scanner;
+
 
     /**
      * Constructs a Test object.
@@ -20,8 +15,6 @@ public class Test {
      */
     public Test() {
         questionManager = new src.QuestionManager();
-        scanner = new Scanner(System.in);
-        questionManager.loadQuestionsFromFile();
     }
 
     /**
@@ -30,17 +23,11 @@ public class Test {
      */
     public void startTest() {
         System.out.println("Welcome to the Test!");
-
-
-        //Matthew: Adding my own test code for the Paper quiz generation here ;P
+        Quiz q = new Quiz(questionManager);
+        q.RunQuiz();
+        // Matthew: Adding my own test code for the Paper quiz generation here ;P
         PenAndPaperGenerator.GeneratePaperQuiz(questionManager);
     }
-
-
-
-
-
-
 
     /**
      * The main method to start the test.
