@@ -3,8 +3,6 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Scanner;
 import java.io.*;
-import src.Question;
-import src.PenAndPaperGenerator;
 
 /**
  * This class manages a collection of questions, allowing addition, modification, and removal of questions.
@@ -232,7 +230,7 @@ public class QuestionManager {
                     break;
                 case 7:
                     Quiz quiz = new Quiz(questionManager);
-                    quiz.main();
+                    quiz.RunQuiz();
                 default:
                     System.out.println("Invalid choice. Please enter a number between 1 and 7.");
             }

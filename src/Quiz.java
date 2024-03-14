@@ -5,12 +5,17 @@ import java.util.Arrays;
 import java.util.List;
 import java.util.Scanner;
 
+
 public class Quiz {
     private List<Question> incorrectQuestions;
     private List<Question> questions;
     private int score;
     private Scanner scanner;
 
+    /**
+     * Constructor for the quiz class, which will run a quiz for the user
+     * @param qm Is an instance of the QuestionManager class used to access the questions for the quiz
+     */
     public Quiz(QuestionManager qm) {
         questions = qm.getQuestions();
         incorrectQuestions = new ArrayList<>();
@@ -55,8 +60,12 @@ public class Quiz {
         return processedUserAnswers.containsAll(question.getCorrectAnswers());
     }
 
-
-    public void main() {
+    /**
+     * This is the main function used to run the quiz. It takes each question from the files used in QuestionManager
+     * and prints them out to the user. Tells the user whether they are correct or not and keeps score at the end
+     * returns the score to the user
+     */
+    public void RunQuiz() {
         for (Question question :  questions) {
             System.out.println(question.getQuestionText());
             List<String> options = question.getOptions();
