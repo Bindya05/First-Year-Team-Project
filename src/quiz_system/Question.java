@@ -1,4 +1,4 @@
-package src;
+package quiz_system;
 
 import java.io.Serializable;
 import java.util.List;

@@ -1,4 +1,4 @@
-package src;
+package quiz_system;
 import java.io.IOException;
 import java.io.PrintWriter;
 import java.util.Objects;
