@@ -23,7 +23,7 @@ public class Multi_user {
      * @param birthday represents the date of birth(month and day).
      */
     // constructor of Multi_user class
-    private Multi_user(String firstname, String lastname, String birthday) {
+    public Multi_user(String firstname, String lastname, String birthday) {
         this.firstname = firstname;
         this.lastname = lastname;
         this.birthday = birthday;
@@ -35,7 +35,7 @@ public class Multi_user {
      * @return a valid data to constructor to create instance of this class
      */
     // method to create Multi_user instances
-    private static Multi_user getInstance() {
+    public static Multi_user getInstance() {
 
         // create an array save the value of name returned by validName()
         String[] fullName = validName();
@@ -57,7 +57,7 @@ public class Multi_user {
      * @return a string array comprised of first name and last name.
      */
     // method to get user's input and check if valid
-    private static String[] validName() {
+    public static String[] validName() {
         // initialize the array
         String[] elements = new String[2];
         // variable to store whether name is invalid
@@ -120,7 +120,7 @@ public class Multi_user {
      * @return a string of date of birth(month and day)
      */
     // method to check if birth of date is valid
-    private static String validBirthday() {
+    public static String validBirthday() {
         // variable to store whether data of birth is invalid
         String dateOfBirth = null;
         boolean validBirthdayInput = false;
@@ -153,18 +153,20 @@ public class Multi_user {
     }
 
     /**
-     * This method saves username to the "username.txt" file when creating instance objects.
+     * This method creates a file whose name is username when creating instance objects.
      * @param firstname represents the first name of user
      * @param lastname represents the last name of user
      * @param birthday represents the date of birth(month and day)
      */
-    // method to save the inputs of name and birthday to a file called "username.txt"
+    // method to save the inputs of name and birthday to a file whose name is username"
     public static void storeUsername(String firstname, String lastname, String birthday) {
+        String fileName = firstname + lastname + birthday + ".txt";
+
         // write the username to the file
-        try (PrintWriter writer = new PrintWriter("username.txt")) {
+        try (PrintWriter writer = new PrintWriter(fileName)) {
             writer.println(firstname + " " + lastname + " " + birthday);
         } catch (IOException e) {
-            System.out.println("Can't store it in username.txt.");
+            System.out.println("Can't store it in " + fileName);
         }
     }
 
@@ -209,6 +211,9 @@ public class Multi_user {
         return Objects.hash(firstname, lastname, birthday);
     }
 
+    public static void main(String[] args) {
+        getInstance();
+    }
 }
 
 
