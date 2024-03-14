@@ -3,6 +3,8 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Scanner;
 import java.io.*;
+import src.Question;
+import src.PenAndPaperGenerator;
 
 /**
  * This class manages a collection of questions, allowing addition, modification, and removal of questions.
