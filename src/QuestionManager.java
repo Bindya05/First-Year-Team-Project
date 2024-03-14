@@ -186,6 +186,7 @@ public class QuestionManager {
         }
     }
 
+
     /**
      * The main method to run the Question Manager program.
      * @param args Command-line arguments (not used).
@@ -203,6 +204,7 @@ public class QuestionManager {
             System.out.println("4. List Questions");
             System.out.println("5. Exit and sava questions");
             System.out.println("6. Generate Paper Quiz");
+            System.out.println("7. Run Quiz");
             System.out.print("Enter your choice: ");
             int choice = scanner.nextInt();
             scanner.nextLine(); // consume newline
@@ -228,9 +230,11 @@ public class QuestionManager {
                 case 6:
                     PenAndPaperGenerator.GeneratePaperQuiz(questionManager);
                     break;
-
+                case 7:
+                    Quiz quiz = new Quiz(questionManager);
+                    quiz.main();
                 default:
-                    System.out.println("Invalid choice. Please enter a number between 1 and 5.");
+                    System.out.println("Invalid choice. Please enter a number between 1 and 7.");
             }
         }
     }
