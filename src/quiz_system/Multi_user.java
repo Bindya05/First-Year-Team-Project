@@ -110,6 +110,8 @@ public class Multi_user {
             }
 
         } while (!validNameInput);
+
+        System.out.println("Input successfully.");
         // return an array in which first element is first name and second one is last name
         return elements;
     }
@@ -158,7 +160,7 @@ public class Multi_user {
      * @param lastname represents the last name of user
      * @param birthday represents the date of birth(month and day)
      */
-    // method to save the inputs of name and birthday to a file whose name is username"
+    // method to save the inputs of name and birthday to a file whose name is username
     public static void storeUsername(String firstname, String lastname, String birthday) {
         String fileName = firstname + lastname + birthday + ".txt";
 
