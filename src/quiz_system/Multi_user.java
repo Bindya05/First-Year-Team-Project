@@ -13,30 +13,33 @@ import java.util.Scanner;
 public class Multi_user {
     // create a Scanner object to get user's input
     static Scanner myScanner = new Scanner(System.in);
+    private String[] user;
     private String firstname;
     private String lastname;
     private String birthday;
 
     /**
      * This constructor sets all the internal fields
+     *
      * @param firstname represents the first name of user
-     * @param lastname represents the last name of user
-     * @param birthday represents the date of birth(month and day).
+     * @param lastname  represents the last name of user
+     * @param birthday  represents the date of birth(month and day).
      */
     // constructor of Multi_user class
-    public Multi_user(String firstname, String lastname, String birthday) {
-        this.firstname = firstname;
-        this.lastname = lastname;
-        this.birthday = birthday;
+    public Multi_user() {
+        user = getInstance();
+        this.firstname = user[0];
+        this.lastname = user[1];
+        this.birthday = user[2];
         storeUsername(this.firstname, this.lastname, this.birthday);
     }
 
     /**
      * This method gets valid information by calling other relating methods to process users' input
-     * @return valid data to constructor to create instance of this class
+     * @return valid data to constructor to create instance of this clas
      */
     // method to create Multi_user instances
-    public static Multi_user getInstance() {
+    public static String[] getInstance() {
 
         // create an array save the value of name returned by validName()
         String[] fullName = validName();
@@ -44,10 +47,11 @@ public class Multi_user {
         // capitalize the first letter in first name and last name and assign them to the variables
         String firstname = capitalizeFirstLetter(fullName[0]);
         String lastname = capitalizeFirstLetter(fullName[1]);
+
         // assign birthday to a variable
         String birthday = validBirthday();
-        // safe to create a Multi_user object
-        return new Multi_user(firstname, lastname, birthday);
+
+        return new String[]{firstname,lastname,birthday};
     }
 
     /**
@@ -218,8 +222,9 @@ public class Multi_user {
     }
 
     public static void main(String[] args) {
-        getInstance();
+        Multi_user user = new Multi_user();
     }
+
 }
 
 
