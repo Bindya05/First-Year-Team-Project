@@ -200,7 +200,7 @@ public class QuestionManager {
             System.out.println("2. Modify Question");
             System.out.println("3. Remove Question");
             System.out.println("4. List Questions");
-            System.out.println("5. Exit and sava questions");
+            System.out.println("5. Exit and save questions");
             System.out.println("6. Generate Paper Quiz");
             System.out.println("7. Run Quiz");
             System.out.print("Enter your choice: ");
