@@ -1,6 +1,7 @@
 package quiz_system;
 import java.io.IOException;
 import java.io.PrintWriter;
+import java.util.NoSuchElementException;
 import java.util.Objects;
 import java.util.Scanner;
 
@@ -32,7 +33,7 @@ public class Multi_user {
 
     /**
      * This method gets valid information by calling other relating methods to process users' input
-     * @return a valid data to constructor to create instance of this class
+     * @return valid data to constructor to create instance of this class
      */
     // method to create Multi_user instances
     public static Multi_user getInstance() {
@@ -71,9 +72,6 @@ public class Multi_user {
                 // get use's input from keyboard
                 String name = myScanner.nextLine();
 
-                // throw an exception when name input is empty
-                if (name.isEmpty()) throw new IllegalArgumentException();
-
                 // Removing all whitespaces at the beginning and the end of the string
                 name = name.trim();
 
@@ -101,9 +99,12 @@ public class Multi_user {
                     }
                 }
                 validNameInput = true;
-            } // catch exception when input is empty
+            } // catch exception when input is invalid
             catch (IllegalArgumentException e) {
-                System.out.println("The input of username cannot be empty or more than 32 words each part, please type in again.");
+                System.out.println("The input of username shouldn't be more than 32 words each part or empty, please type in again.");
+            } // catch exception when input is empty
+            catch (NoSuchElementException e) {
+                System.out.println("The input of username shouldn't be more than 32 words each part or empty, please type in again.");
             } // catch other exception
             catch (Exception e) {
                 System.out.println("Something else went wrong.");
@@ -111,7 +112,6 @@ public class Multi_user {
 
         } while (!validNameInput);
 
-        System.out.println("Input successfully.");
         // return an array in which first element is first name and second one is last name
         return elements;
     }
@@ -124,7 +124,7 @@ public class Multi_user {
     // method to check if birth of date is valid
     public static String validBirthday() {
         // variable to store whether data of birth is invalid
-        String dateOfBirth = null;
+        String dateOfBirth = "";
         boolean validBirthdayInput = false;
         // continue entering when birthday is invalid
         do {
@@ -135,18 +135,22 @@ public class Multi_user {
                 // get use's input from keyboard
                 dateOfBirth = myScanner.nextLine();
 
-                // throw an exception when birthday input is empty
-                if (dateOfBirth.length() != 4) throw new IllegalArgumentException();
-
                 // Removing all whitespaces at the beginning and the end of the string
                 dateOfBirth = dateOfBirth.trim();
 
+                // throw an exception when birthday input is not 4 digits
+                if (dateOfBirth.length() != 4) throw new IllegalArgumentException();
+
                 validBirthdayInput = true;
 
-                // catch exception when input is empty or invalid
-            } catch (IllegalArgumentException e) {
+            } // catch exception when input is invalid
+            catch (IllegalArgumentException e) {
                 System.out.println("The input of date of birth cannot be empty and should be 4 digits.");
-            } catch (Exception e) {
+            } // catch exception when input is empty
+            catch (NoSuchElementException e) {
+                System.out.println("The input of date of birth cannot be empty and should be 4 digits.");
+            } // catch other exception
+            catch (Exception e) {
                 System.out.println("Something else went wrong.");
             }
 
