@@ -1,11 +1,12 @@
 package src;
-import java.io.IOException;
-import java.io.PrintWriter;
+import java.io.*;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Objects;
 import java.util.Scanner;
 
 /**
- * This class represents multi-user. It has methods relating to save username which consists of full name and date of birth(money and day).
+ * This class represents multi-user. It has methods relating to save username which consists of full name and date of birth(month and day).
  *
  * @author Everest Tian(Yueran Tian)
  */
@@ -16,6 +17,7 @@ public class Multi_user {
     private String firstname;
     private String lastname;
     private String birthday;
+    private String fileName;
 
     /**
      * This is a constructor for the multi_user object containing the fields first name, last name and birthday
@@ -26,6 +28,7 @@ public class Multi_user {
         this.firstname = user[0];
         this.lastname = user[1];
         this.birthday = user[2];
+        this.fileName = this.firstname + this.lastname + this.birthday + ".json";
         storeUsername(this.firstname, this.lastname, this.birthday);
     }
 
@@ -160,11 +163,11 @@ public class Multi_user {
      */
     // method to save the inputs of name and birthday to a file whose name is username"
     public static void storeUsername(String firstname, String lastname, String birthday) {
-        String fileName = firstname + lastname + birthday + ".txt";
+        String fileName = firstname + lastname + birthday + ".json";
 
         // write the username to the file
-        try (PrintWriter writer = new PrintWriter(fileName)) {
-            writer.println(firstname + " " + lastname + " " + birthday);
+        try (FileWriter writer = new FileWriter(fileName)) {
+            writer.write("{}");
         } catch (IOException e) {
             System.out.println("Can't store it in " + fileName);
         }
@@ -179,6 +182,7 @@ public class Multi_user {
     public static String capitalizeFirstLetter(String str) {
         return str.substring(0, 1).toUpperCase() + str.substring(1);
     }
+    
 
     /**
      * This method overrides the toString method with the human-readable version of an instance object
