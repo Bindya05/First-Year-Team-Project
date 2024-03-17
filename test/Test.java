@@ -1,4 +1,5 @@
 package test;
+import src.Multi_user;
 import src.QuestionManager;
 import src.PenAndPaperGenerator;
 import src.Quiz;
@@ -23,6 +24,10 @@ public class Test {
      * Presents questions to the user, collects answers, and computes the score.
      */
     public void startTest() {
+
+        System.out.println("Please enter your information before starting the test.");
+        Multi_user user = Multi_user.getInstance();
+
         System.out.println("Welcome to the Test!");
         Quiz q = new Quiz(questionManager);
         q.RunQuiz();
