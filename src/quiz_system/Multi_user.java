@@ -19,11 +19,7 @@ public class Multi_user {
     private String birthday;
 
     /**
-     * This constructor sets all the internal fields
-     *
-     * @param firstname represents the first name of user
-     * @param lastname  represents the last name of user
-     * @param birthday  represents the date of birth(month and day).
+     * This is a constructor for the multi_user object containing the fields first name, last name and birthday
      */
     // constructor of Multi_user class
     public Multi_user() {
@@ -36,7 +32,7 @@ public class Multi_user {
 
     /**
      * This method gets valid information by calling other relating methods to process users' input
-     * @return valid data to constructor to create instance of this clas
+     * @return A String of all the users information, this is used when constructing the object
      */
     // method to create Multi_user instances
     public static String[] getInstance() {
