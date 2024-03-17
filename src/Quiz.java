@@ -66,6 +66,10 @@ public class Quiz {
      * returns the score to the user
      */
     public void RunQuiz() {
+        // Add student information input before starting the exam
+        System.out.println("Please enter your information before starting the test.");
+        Multi_user user = Multi_user.getInstance();
+
         for (Question question :  questions) {
             System.out.println(question.getQuestionText());
             List<String> options = question.getOptions();
