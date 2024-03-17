@@ -1,3 +1,4 @@
+package test;
 import src.QuestionManager;
 import src.PenAndPaperGenerator;
 import src.Quiz;

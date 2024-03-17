@@ -3,6 +3,8 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Scanner;
 import java.io.*;
+import org.junit.jupiter.api.Test;
+
 
 /**
  * This class manages a collection of questions, allowing addition, modification, and removal of questions.
@@ -28,16 +30,18 @@ public class QuestionManager {
 
     }
     //  load question from file
+    @Test
     public void loadQuestionsFromFile() {
         try (ObjectInputStream inputStream = new ObjectInputStream(new FileInputStream("questions.dat"))) {
             questions = (List<Question>) inputStream.readObject();
         } catch (IOException | ClassNotFoundException e) {
-            // 文件不存在或读取失败时，忽略错误
+
         }
     }
 
     //  save question to file
-    private void saveQuestionsToFile() {
+    @Test
+    public void saveQuestionsToFile() {
         try (ObjectOutputStream outputStream = new ObjectOutputStream(new FileOutputStream("questions.dat"))) {
             outputStream.writeObject(questions);
         } catch (IOException e) {
@@ -48,7 +52,6 @@ public class QuestionManager {
     public void addQuestion() {
         System.out.print("Enter question text: ");
         String questionText = scanner.nextLine();
-
         System.out.println("Choose question type:");
         System.out.println("1. Single Choice");
         System.out.println("2. Multiple Choice");
@@ -110,6 +113,7 @@ public class QuestionManager {
         System.out.println("Question added successfully.");
     }
     //  modify question
+    @Test
     public void modifyQuestion() {
         if (questions.isEmpty()) {
             System.out.println("No questions available to modify.");
@@ -154,6 +158,7 @@ public class QuestionManager {
     }
 
     //  remove question
+    @Test
     public void removeQuestion() {
         if (questions.isEmpty()) {
             System.out.println("No questions available to remove.");
@@ -173,6 +178,7 @@ public class QuestionManager {
     }
 
     //  list all questions
+    @Test
     public void listQuestions() {
         if (questions.isEmpty()) {
             System.out.println("No questions available.");
@@ -184,11 +190,11 @@ public class QuestionManager {
         }
     }
 
-
     /**
      * The main method to run the Question Manager program.
      * @param args Command-line arguments (not used).
      */
+
 
     public static void main(String[] args) {
         QuestionManager questionManager = new QuestionManager();
