@@ -12,6 +12,7 @@ import java.util.Scanner;
 public class Multi_user {
     // create a Scanner object to get user's input
     static Scanner myScanner = new Scanner(System.in);
+    private String id;
     private String firstname;
     private String lastname;
     private String birthday;
@@ -22,6 +23,8 @@ public class Multi_user {
      * @param lastname represents the last name of user
      * @param birthday represents the date of birth(month and day).
      */
+
+
     // constructor of Multi_user class
     public Multi_user(String firstname, String lastname, String birthday) {
         this.firstname = firstname;
@@ -214,6 +217,16 @@ public class Multi_user {
     public static void main(String[] args) {
         getInstance();
     }
+
+    // 假设使用生日作为简单的ID，或者添加逻辑生成唯一ID
+    public String getId() {
+        return id; // 或生成基于firstname和lastname的ID
+    }
+
+    public String getBirthday() {
+        return birthday;
+    }
+
 }
 
 

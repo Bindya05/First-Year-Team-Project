@@ -11,7 +11,7 @@ public class Quiz {
     private List<Question> questions;
     private int score;
     private Scanner scanner;
-
+    private long totalTime;
     /**
      * Constructor for the quiz class, which will run a quiz for the user
      * @param qm Is an instance of the QuestionManager class used to access the questions for the quiz
@@ -21,6 +21,7 @@ public class Quiz {
         incorrectQuestions = new ArrayList<>();
         score = 0;
         scanner = new Scanner(System.in);
+        totalTime = 0;
     }
 
     /**
@@ -66,6 +67,8 @@ public class Quiz {
      * returns the score to the user
      */
     public void RunQuiz() {
+        long startTime = System.currentTimeMillis();
+
         // Add student information input before starting the exam
         System.out.println("Please enter your information before starting the test.");
         Multi_user user = Multi_user.getInstance();
@@ -92,6 +95,12 @@ public class Quiz {
             }
         }
 
+        long endTime = System.currentTimeMillis(); // 测验结束时间
+        totalTime = endTime - startTime; // 计算测验总时间
+
+        System.out.println("Test completed! Your score: " + score + "/" + questions.size());
+        System.out.println("Total time taken: " + totalTime + " milliseconds.");
+
         System.out.println("Test completed! Your score: " + score + "/" + questions.size());
         if (!incorrectQuestions.isEmpty()) {
             System.out.println("Incorrect Questions:");
@@ -103,5 +112,20 @@ public class Quiz {
         }
     }
 
+    public void runQuiz() {
+        // Existing implementation...
+    }
+
+    public int getScore() {
+        return score;
+    }
+
+    public List<Question> getQuestions() {
+        return questions;
+    }
+
+    public long getTotalTime() {
+        return totalTime;
+    }
 
 }
