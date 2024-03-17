@@ -3,13 +3,13 @@ import src.Multi_user;
 import src.QuestionManager;
 import src.PenAndPaperGenerator;
 import src.Quiz;
-
+import src.Summary;
 /**
  * This class represents a test session where questions are presented to the user and scored.
  */
 public class Test {
     private QuestionManager questionManager;
-
+    private Summary summary;
 
     /**
      * Constructs a Test object.
@@ -17,6 +17,7 @@ public class Test {
      */
     public Test() {
         questionManager = new src.QuestionManager();
+        summary = new src.Summary();
     }
 
     /**
@@ -29,7 +30,7 @@ public class Test {
         Multi_user user = Multi_user.getInstance();
 
         System.out.println("Welcome to the Test!");
-        Quiz q = new Quiz(questionManager);
+        Quiz q = new Quiz(questionManager, summary);
         q.RunQuiz();
         // Matthew: Adding my own test code for the Paper quiz generation here ;P
         PenAndPaperGenerator.GeneratePaperQuiz(questionManager);

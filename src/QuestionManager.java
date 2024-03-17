@@ -11,7 +11,7 @@ import org.junit.jupiter.api.Test;
  * It also provides functionality to list all questions and save/load them to/from a file.
  */
 public class QuestionManager {
-    private List<Question> questions;
+    private static List<Question> questions;
     private static Scanner scanner = new Scanner(System.in);
 
     /**
@@ -30,8 +30,8 @@ public class QuestionManager {
 
     }
     //  load question from file
-    @Test
-    public void loadQuestionsFromFile() {
+
+    public static void loadQuestionsFromFile() {
         try (ObjectInputStream inputStream = new ObjectInputStream(new FileInputStream("questions.dat"))) {
             questions = (List<Question>) inputStream.readObject();
         } catch (IOException | ClassNotFoundException e) {
@@ -206,9 +206,10 @@ public class QuestionManager {
             System.out.println("2. Modify Question");
             System.out.println("3. Remove Question");
             System.out.println("4. List Questions");
-            System.out.println("5. Exit and sava questions");
+            System.out.println("5. Sava questions");
             System.out.println("6. Generate Paper Quiz");
             System.out.println("7. Run Quiz");
+            System.out.println("8. Exit");
             System.out.print("Enter your choice: ");
             int choice = scanner.nextInt();
             scanner.nextLine(); // consume newline
@@ -228,15 +229,27 @@ public class QuestionManager {
                     break;
                 case 5:
                     questionManager.saveQuestionsToFile();
-                    System.out.println("Exiting...");
-                    System.exit(0);
                     break;
                 case 6:
                     PenAndPaperGenerator.GeneratePaperQuiz(questionManager);
                     break;
                 case 7:
-                    Quiz quiz = new Quiz(questionManager);
+                    // Create an instance of QuestionManager first
+                    QuestionManager qm = new QuestionManager();
+                    // Then load questions into this instance
+                    qm.loadQuestionsFromFile();
+                    // Create an instance of Summary
+                    Summary summary = new Summary();
+                    // Pass the Summary instance and the QuestionManager instance with loaded questions to Quiz
+                    Quiz quiz = new Quiz(qm, summary);
+                    // Run the quiz
                     quiz.RunQuiz();
+
+                    break;
+
+                case 8:
+                    System.out.println("Exiting...");
+                    System.exit(0);
                 default:
                     System.out.println("Invalid choice. Please enter a number between 1 and 7.");
             }

@@ -1,0 +1,26 @@
+package src;
+
+import java.util.Scanner;
+
+class Main {
+    public static void main(String[] args) {
+        Summary summary = new Summary();
+        summary.printAllUserIdsAndQuizIds();
+
+        Scanner scanner = new Scanner(System.in);
+        System.out.println("Enter a user ID to view their quizzes, or type 'exit' to quit:");
+        String userIdInput = scanner.nextLine();
+        while (!userIdInput.equalsIgnoreCase("exit")) {
+            System.out.println("Enter a quiz ID for detailed review, or 'back' to select another user:");
+            String quizIdInput = scanner.nextLine();
+            while (!quizIdInput.equalsIgnoreCase("back")) {
+                summary.printDetailedReview(userIdInput, quizIdInput);
+                System.out.println("Enter another quiz ID for detailed review, or 'back' to select another user:");
+                quizIdInput = scanner.nextLine();
+            }
+            System.out.println("Enter a user ID to view their quizzes, or type 'exit' to quit:");
+            userIdInput = scanner.nextLine();
+        }
+        scanner.close();
+    }
+}

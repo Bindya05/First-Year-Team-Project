@@ -5,22 +5,23 @@ import java.util.*;
 import java.util.stream.Collectors;
 
 public class Summary implements Serializable {
-    private Map<String, List<QuizRecord>> quizRecords; // 使用Map来根据userId存储QuizRecord列表
+    // Use a Map to store lists of QuizRecord objects by userId
+    private Map<String, List<QuizRecord>> quizRecords;
 
     public Summary() {
         this.quizRecords = new HashMap<>();
-        loadQuizRecords(); // 加载已存在的测验记录
+        loadQuizRecords(); // Load existing quiz records
     }
 
     public void addQuizRecord(QuizRecord record) {
-        // 将新的QuizRecord添加到对应用户ID的列表中
+        // Add a new QuizRecord to the list associated with the user's ID
         quizRecords.computeIfAbsent(record.getUserId(), k -> new ArrayList<>()).add(record);
-        saveQuizRecords(); // 保存更新后的记录到磁盘
+        saveQuizRecords(); // Save updated records to disk
     }
 
-    // 生成并打印摘要报告的方法略
+    // Methods to generate and print summary reports are omitted
 
-    // 查看特定测验的详细回顾的方法略
+    // Methods to view detailed review of a specific quiz are omitted
 
     private void saveQuizRecords() {
         try (ObjectOutputStream oos = new ObjectOutputStream(new FileOutputStream("quizRecords.ser"))) {
@@ -40,32 +41,7 @@ public class Summary implements Serializable {
         } catch (IOException | ClassNotFoundException e) {
             System.out.println("No existing quiz records found. Starting fresh.");
         }
-    }
-    public void printSummaryForAllUsers() {
-        for (String userId : quizRecords.keySet()) {
-            List<QuizRecord> records = quizRecords.get(userId);
-            if (records.isEmpty()) continue;
-
-            long totalScore = records.stream().mapToInt(QuizRecord::getScore).sum();
-            double averageScore = totalScore / (double) records.size();
-            long passCount = records.stream().filter(QuizRecord::isPass).count();
-            long totalTime = records.stream().mapToLong(QuizRecord::getTotalTime).sum();
-            double averageTime = totalTime / (double) records.size();
-
-            System.out.println("User ID: " + userId);
-            System.out.println("Total Quizzes: " + records.size());
-            System.out.println("Average Score: " + averageScore);
-            System.out.println("Pass Count: " + passCount);
-            System.out.println("Average Time (seconds): " + averageTime);
-            System.out.println("Quizzes Taken:");
-
-            // 打印每个Quiz的ID
-            for (QuizRecord record : records) {
-                System.out.println("\tQuiz ID: " + record.getQuizId() + ", Score: " + record.getScore() + ", Outcome: " + (record.isPass() ? "PASS" : "FAIL"));
-            }
-
-            System.out.println("----------------------------");
-        }
+        System.out.println("Loaded quiz records: " + quizRecords);
     }
 
     public void printDetailedReview(String userId, String quizId) {
@@ -80,13 +56,14 @@ public class Summary implements Serializable {
             return;
         }
 
-        // 创建一个QuestionManager对象
+        // Create an instance of QuestionManager
         QuestionManager questionManager = new QuestionManager();
+        // Create an instance of Summary
+        Summary summary = new Summary();
+        // Use the new constructor for Quiz
+        Quiz quiz = new Quiz(questionManager, summary);
 
-        // 使用QuestionManager对象创建一个Quiz对象
-        Quiz quiz = new Quiz(questionManager);
-
-        // 获取总时间
+        // Get total time
         long totalTime = quiz.getTotalTime();
 
         System.out.println("Detailed Review for Quiz ID: " + quizId);
@@ -102,49 +79,18 @@ public class Summary implements Serializable {
         }
     }
 
-
-
-    // 其他必要的方法，比如生成摘要报告、查看详细回顾等
-}
-class Main {
-    public static void main(String[] args) {
-        // 实例化 QuestionManager，假设它会在构造时从文件中加载问题
-        QuestionManager questionManager = new QuestionManager();
-
-        // 创建并运行一个 Quiz 实例
-        Quiz quiz = new Quiz(questionManager);
-        quiz.runQuiz();
-
-        // 获取用户信息
-        Multi_user user = Multi_user.getInstance(); // 获取用户实例，包含用户信息
-
-        // 创建一个 Summary 实例并添加测验记录
-        Summary summary = new Summary();
-        // 生成一个基于用户输入顺序和生日的简单用户ID和测验ID
-        String userId = String.format("%s", user.getId());
-        // 假设Multi_user有getId()方法或其他方式生成ID
-        String quizId = userId + user.getBirthday(); // 假设Multi_user有getBirthday()方法获取用户生日
-
-        long totalTime = quiz.getTotalTime(); // 假设总时间（秒），这应该是动态计算的
-        int score = quiz.getScore(); // 获取测验分数
-        List<Question> questions = quiz.getQuestions(); // 获取问题列表，包括用户答案
-
-        QuizRecord record = new QuizRecord(userId, quizId, totalTime, score, questions);
-        summary.addQuizRecord(record);
-
-        // 打印所有用户的摘要报告
-        summary.printSummaryForAllUsers();
-
-        // 提供查看特定测验详细回顾的选项
-        Scanner scanner = new Scanner(System.in);
-        System.out.println("Enter a quiz ID to view its detailed review, or type 'exit' to quit:");
-        String input = scanner.nextLine();
-        while (!input.equalsIgnoreCase("exit")) {
-            summary.printDetailedReview(userId, input);
-            System.out.println("Enter another quiz ID to view its detailed review, or type 'exit' to quit:");
-            input = scanner.nextLine();
+    public void printAllUserIdsAndQuizIds() {
+        System.out.println("Available User IDs and their Quiz IDs:");
+        for (Map.Entry<String, List<QuizRecord>> entry : quizRecords.entrySet()) {
+            String userId = entry.getKey();
+            List<QuizRecord> records = entry.getValue();
+            System.out.println("User ID: " + userId);
+            for (QuizRecord record : records) {
+                System.out.println("\tQuiz ID: " + record.getQuizId());
+            }
+            System.out.println("----------------------------");
         }
-
-        scanner.close();
     }
+
+    // Other necessary methods, such as generating summary reports, viewing detailed reviews, etc.
 }

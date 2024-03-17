@@ -30,6 +30,7 @@ public class Multi_user {
         this.firstname = firstname;
         this.lastname = lastname;
         this.birthday = birthday;
+        this.id = firstname + lastname + birthday;
         storeUsername(this.firstname, this.lastname, this.birthday);
     }
 

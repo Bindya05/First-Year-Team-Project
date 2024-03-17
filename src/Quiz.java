@@ -1,5 +1,7 @@
 package src;
-
+import java.io.FileOutputStream;
+import java.io.IOException;
+import java.io.ObjectOutputStream;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
@@ -12,16 +14,21 @@ public class Quiz {
     private int score;
     private Scanner scanner;
     private long totalTime;
+    private Summary summary;
     /**
      * Constructor for the quiz class, which will run a quiz for the user
      * @param qm Is an instance of the QuestionManager class used to access the questions for the quiz
      */
-    public Quiz(QuestionManager qm) {
-        questions = qm.getQuestions();
-        incorrectQuestions = new ArrayList<>();
-        score = 0;
-        scanner = new Scanner(System.in);
-        totalTime = 0;
+    // 新增方法：保存测验结果到文件
+
+    public Quiz(QuestionManager qm, Summary summary) {
+        this.questions = qm.getQuestions();
+        this.incorrectQuestions = new ArrayList<>();
+        this.score = 0;
+        this.scanner = new Scanner(System.in);
+        this.totalTime = 0;
+        this.summary = summary;
+        QuestionManager.loadQuestionsFromFile();
     }
 
     /**
@@ -95,8 +102,8 @@ public class Quiz {
             }
         }
 
-        long endTime = System.currentTimeMillis(); // 测验结束时间
-        totalTime = endTime - startTime; // 计算测验总时间
+        long endTime = System.currentTimeMillis(); // End time of the quiz
+        totalTime = endTime - startTime; // Calculate the total time of the quiz
 
         System.out.println("Test completed! Your score: " + score + "/" + questions.size());
         System.out.println("Total time taken: " + totalTime + " milliseconds.");
@@ -110,11 +117,23 @@ public class Quiz {
                 System.out.println("Correct Answer(s): " + incorrectQuestion.getCorrectAnswers());
             }
         }
+
+        String userId = user.getId(); // Get the user ID
+        String quizId = "Quiz_" + System.currentTimeMillis(); // Generate a quiz ID based on the current time or use another method
+
+// Create a QuizRecord object
+        QuizRecord quizRecord = new QuizRecord(userId, quizId, totalTime / 1000, score, questions); // Note: convert total time to seconds
+
+// Call method to save quiz results
+        saveQuizResult(quizRecord);
+    }
+    private void saveQuizResult(QuizRecord quizRecord) {
+        // Directly use the Summary instance to add and save the quiz record
+        this.summary.addQuizRecord(quizRecord);
     }
 
-    public void runQuiz() {
-        // Existing implementation...
-    }
+
+
 
     public int getScore() {
         return score;

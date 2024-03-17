@@ -6,28 +6,28 @@ import java.util.List;
 public class QuizRecord implements Serializable {
     private String userId;
     private String quizId;
-    private long totalTime; // 测验总时间，以秒为单位
+    private long totalTime; // Total quiz time in seconds
     private int score;
     private boolean isPass;
-    private List<Question> questions; // 包含用户答案的问题列表
+    private List<Question> questions; // List of questions including user answers
 
-    // 构造函数
+    // Constructor
     public QuizRecord(String userId, String quizId, long totalTime, int score, List<Question> questions) {
         this.userId = userId;
         this.quizId = quizId;
         this.totalTime = totalTime;
         this.score = score;
         this.questions = questions;
-        this.isPass = score >= calculatePassScore(questions); // 假设分数大于等于40%的题目正确即为通过
+        this.isPass = score >= calculatePassScore(questions); // Assume passing if score is at least 40% of correct answers
     }
 
     private int calculatePassScore(List<Question> questions) {
-        // 假设每题1分，通过分数为总题数的40%
+        // Assume 1 point per question, pass score is 40% of total questions
         int totalQuestions = questions.size();
         return (int) Math.ceil(totalQuestions * 0.4);
     }
 
-    // Getter和Setter方法
+    // Getter and Setter methods
     public String getUserId() {
         return userId;
     }
@@ -52,25 +52,4 @@ public class QuizRecord implements Serializable {
         return questions;
     }
 
-    public void setUserId(String userId) {
-        this.userId = userId;
-    }
-
-    public void setQuizId(String quizId) {
-        this.quizId = quizId;
-    }
-
-    public void setTotalTime(long totalTime) {
-        this.totalTime = totalTime;
-    }
-
-    public void setScore(int score) {
-        this.score = score;
-        this.isPass = score >= calculatePassScore(this.questions); // 更新分数时重新计算是否通过
-    }
-
-    public void setQuestions(List<Question> questions) {
-        this.questions = questions;
-        this.isPass = this.score >= calculatePassScore(questions); // 更新问题列表时重新计算是否通过
-    }
 }
