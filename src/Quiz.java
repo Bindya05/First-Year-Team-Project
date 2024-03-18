@@ -23,6 +23,7 @@ public class Quiz {
         scanner = new Scanner(System.in);
     }
 
+
     /**
      * Retrieves the user's answer for a given question.
      * @param question The question for which the user's answer is requested.
@@ -65,7 +66,7 @@ public class Quiz {
      * and prints them out to the user. Tells the user whether they are correct or not and keeps score at the end
      * returns the score to the user
      */
-    public void RunQuiz() {
+    public void RunQuiz(Multi_user user) {
         for (Question question :  questions) {
             System.out.println(question.getQuestionText());
             List<String> options = question.getOptions();
@@ -95,7 +96,9 @@ public class Quiz {
                 System.out.println("Question: " + incorrectQuestion.getQuestionText());
                 System.out.println("Options: " + incorrectQuestion.getOptions());
                 System.out.println("Correct Answer(s): " + incorrectQuestion.getCorrectAnswers());
+                user.addQuestion(incorrectQuestion);
             }
+            user.saveIncorrectQuestions();
         }
     }
 
