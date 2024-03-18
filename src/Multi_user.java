@@ -1,9 +1,7 @@
 package src;
 import java.io.*;
-import java.util.ArrayList;
-import java.util.List;
-import java.util.Objects;
-import java.util.Scanner;
+import java.util.*;
+
 
 /**
  * This class represents multi-user. It has methods relating to save username which consists of full name and date of birth(month and day).
@@ -18,6 +16,8 @@ public class Multi_user {
     private String lastname;
     private String birthday;
     private String fileName;
+    private File file;
+    private List<Question> questions;
 
     /**
      * This is a constructor for the multi_user object containing the fields first name, last name and birthday
@@ -28,8 +28,18 @@ public class Multi_user {
         this.firstname = user[0];
         this.lastname = user[1];
         this.birthday = user[2];
-        this.fileName = this.firstname + this.lastname + this.birthday + ".json";
-        storeUsername(this.firstname, this.lastname, this.birthday);
+        this.fileName = firstname + lastname + birthday +".txt";
+        this.file = new File(fileName);
+        if (file.exists()) {
+            this.questions=loadIncorrectQuestions();
+        } else {
+            try {
+                file.createNewFile();// Create a new file if it doesn't exist
+                this.questions = new ArrayList<>();
+            } catch (IOException e) {
+                e.printStackTrace();
+            }
+        }
     }
 
     /**
@@ -155,23 +165,6 @@ public class Multi_user {
         return dateOfBirth;
     }
 
-    /**
-     * This method creates a file whose name is username when creating instance objects.
-     * @param firstname represents the first name of user
-     * @param lastname represents the last name of user
-     * @param birthday represents the date of birth(month and day)
-     */
-    // method to save the inputs of name and birthday to a file whose name is username"
-    public static void storeUsername(String firstname, String lastname, String birthday) {
-        String fileName = firstname + lastname + birthday + ".json";
-
-        // write the username to the file
-        try (FileWriter writer = new FileWriter(fileName)) {
-            writer.write("{}");
-        } catch (IOException e) {
-            System.out.println("Can't store it in " + fileName);
-        }
-    }
 
     /**
      * This method is used to capitalize the first letter
@@ -182,7 +175,52 @@ public class Multi_user {
     public static String capitalizeFirstLetter(String str) {
         return str.substring(0, 1).toUpperCase() + str.substring(1);
     }
-    
+
+
+
+    public void addQuestion(Question question) {
+        if (!questions.contains(question)) {
+            questions.add(question);
+        }
+    }
+
+
+
+    public void saveIncorrectQuestions() {
+        try (PrintWriter writer = new PrintWriter(new FileWriter(file))) {
+            for (Question question : questions) {
+                writer.println(question.getQuestionText());
+                writer.println(question.getOptions().toString());
+                writer.println(question.getCorrectAnswers().toString());
+            }
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+    }
+
+    public List<Question> loadIncorrectQuestions() {
+        List<Question> loadedQuestions = new ArrayList<>();
+        try (BufferedReader reader = new BufferedReader(new FileReader(file))) {
+            String line;
+            while ((line = reader.readLine()) != null) {
+                String questionText = line;
+                String optionsString = reader.readLine();
+                String correctAnswersString = reader.readLine();
+
+                List<String> options = Arrays.asList(optionsString.substring(1, optionsString.length() - 1).split(", "));
+                List<String> correctAnswers = Arrays.asList(correctAnswersString.substring(1, correctAnswersString.length() - 1).split(", "));
+
+                Question question = new Question(questionText, options, correctAnswers);
+                loadedQuestions.add(question);
+            }
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+        return loadedQuestions;
+    }
+
+
+
 
     /**
      * This method overrides the toString method with the human-readable version of an instance object
