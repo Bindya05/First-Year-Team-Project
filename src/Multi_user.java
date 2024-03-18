@@ -29,10 +29,14 @@ public class Multi_user {
         this.lastname = user[1];
         this.birthday = user[2];
         this.fileName = firstname + lastname + birthday +".txt";
+        // Creates a unique user file to store questions in
         this.file = new File(fileName);
+        // Checks if the file exists
         if (file.exists()) {
+            // If the file exists we load questions from the file
             this.questions=loadIncorrectQuestions();
         } else {
+            // If not we create a new file and make an empty array for the questions
             try {
                 file.createNewFile();// Create a new file if it doesn't exist
                 this.questions = new ArrayList<>();
@@ -179,7 +183,9 @@ public class Multi_user {
 
 
     public void addQuestion(Question question) {
+        // checks if the question is already in the list of questions loaded from the users file
         if (!questions.contains(question)) {
+            // If not it is added to the array of question objects
             questions.add(question);
         }
     }
@@ -187,8 +193,11 @@ public class Multi_user {
 
 
     public void saveIncorrectQuestions() {
+        // Opens a new writer to write to the file
         try (PrintWriter writer = new PrintWriter(new FileWriter(file))) {
+            // Loops through every question in the array of question objects
             for (Question question : questions) {
+                // Writes out all the fields of the question object to file line byb line
                 writer.println(question.getQuestionText());
                 writer.println(question.getOptions().toString());
                 writer.println(question.getCorrectAnswers().toString());
@@ -199,27 +208,35 @@ public class Multi_user {
     }
 
     public List<Question> loadIncorrectQuestions() {
+        // Creates a new array to hold the questions that are loaded from the file.
         List<Question> loadedQuestions = new ArrayList<>();
+        // Creates a new reader to be able to read the text file
         try (BufferedReader reader = new BufferedReader(new FileReader(file))) {
             String line;
+            // Loops through every line of the file until it reaches an empty line
             while ((line = reader.readLine()) != null) {
+                // gets all the information for each question and saves it to a variable
                 String questionText = line;
                 String optionsString = reader.readLine();
                 String correctAnswersString = reader.readLine();
 
-                List<String> options = Arrays.asList(optionsString.substring(1, optionsString.length() - 1).split(", "));
-                List<String> correctAnswers = Arrays.asList(correctAnswersString.substring(1, correctAnswersString.length() - 1).split(", "));
+                // Makes the options and correct answers int a list of strings to fit the format required by the class
+                List<String> options = Arrays.asList(optionsString.substring
+                        (1, optionsString.length() - 1).split(", "));
+                List<String> correctAnswers = Arrays.asList(correctAnswersString.substring
+                        (1, correctAnswersString.length() - 1).split(", "));
 
+                // Create a question object from the retrieved data
                 Question question = new Question(questionText, options, correctAnswers);
+                // Add the new question object to the list of loaded questions
                 loadedQuestions.add(question);
             }
         } catch (IOException e) {
             e.printStackTrace();
         }
+        // Returns the list of questions to the user
         return loadedQuestions;
     }
-
-
 
 
     /**
