@@ -230,7 +230,8 @@ public class QuestionManager {
                     break;
                 case 7:
                     Quiz quiz = new Quiz(questionManager);
-                    quiz.RunQuiz();
+                    Multi_user user = new Multi_user();
+                    quiz.RunQuiz(user);
                 default:
                     System.out.println("Invalid choice. Please enter a number between 1 and 7.");
             }
