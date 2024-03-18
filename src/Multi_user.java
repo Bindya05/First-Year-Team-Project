@@ -180,8 +180,10 @@ public class Multi_user {
         return str.substring(0, 1).toUpperCase() + str.substring(1);
     }
 
-
-
+    /**
+     * Adds a question to the list of the users incorrect questions
+     * @param question The question object being added to the questions array
+     */
     public void addQuestion(Question question) {
         // checks if the question is already in the list of questions loaded from the users file
         if (!questions.contains(question)) {
@@ -191,7 +193,10 @@ public class Multi_user {
     }
 
 
-
+    /**
+     * This method is used to save the questions that the user got incorrect to the users text file, so they can be
+     * retrieved for the revision part of the project using loadIncorrectQuestions method
+     */
     public void saveIncorrectQuestions() {
         // Opens a new writer to write to the file
         try (PrintWriter writer = new PrintWriter(new FileWriter(file))) {
@@ -207,6 +212,11 @@ public class Multi_user {
         }
     }
 
+    /**
+     * A method that loads all the user questions that they have got wrong from their designated file and stores them
+     * in an array of question objects so that they can be used in the revision part of the project.
+     * @return A list of Question objects loaded from the users file
+     */
     public List<Question> loadIncorrectQuestions() {
         // Creates a new array to hold the questions that are loaded from the file.
         List<Question> loadedQuestions = new ArrayList<>();
