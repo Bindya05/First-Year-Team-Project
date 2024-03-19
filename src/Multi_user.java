@@ -249,6 +249,10 @@ public class Multi_user {
     }
 
 
+    public String getFullName() {
+        return firstname + " " + lastname;
+    }
+
     /**
      * This method overrides the toString method with the human-readable version of an instance object
      * @return the human-readable information of users
