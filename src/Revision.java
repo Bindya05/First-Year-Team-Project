@@ -7,6 +7,7 @@ import java.util.List;
  * This class is used to display a revision quiz to the user. It will show unseen questions to the user get the score
  * of what the user gets right from the unseen questions, then it will show the user questions they previously got
  * wrong and display the score and then display the final score
+ * @author Indya Ware
  */
 public class Revision {
     private List<Question> usersIncorrectQuestions;
@@ -19,6 +20,7 @@ public class Revision {
      * This is the constructor method of the Revision class. Gets arrays for the unseen and the incorrect questions and
      * set the score to 0 to start with
      * @param questions A list of all the questions loaded from questions.dat from the question manager
+     * @author Indya Ware
      */
     public Revision(List<Question> questions){
         this.questions = questions;
@@ -30,6 +32,7 @@ public class Revision {
     /**
      * This is the first method to be run (run in Question Manager class). This method is used to split all questions
      * into unseen and questions the user got incorrect before then runs the quiz
+     * @author Indya Ware
      */
     public void startRevision() {
         // Create a new user
@@ -75,6 +78,7 @@ public class Revision {
     /**
      * This method is used to tell the user it the end of the quiz and display the users final score after both parts
      * of the quiz
+     * @author Indya Ware
      */
     private void displayScore() {
         // Message to the user that it is the end of the revision quiz
@@ -89,6 +93,7 @@ public class Revision {
      * @param unseenQuestions A list of unseen questions from the startRevision method of this class
      * @param user An instance of the user using the Multi_User class, used to save the questions the user gets wrong
      *                   to their file
+     * @author Indya Ware
      */
     private void displayUnseenQuestions(List<Question> unseenQuestions, Multi_user user) {
         // Tells the user this is the first part of the quiz
@@ -109,6 +114,7 @@ public class Revision {
      *                                method
      * @param user An instance of the user using the Multi_User class, used to save the questions the user gets wrong
      *             to their file
+     * @author Indya Ware
      */
     private void displayIncorrectQuestions(List<Question> usersIncorrectQuestions, Multi_user user) {
         // Tells the user this is the second part of the quiz

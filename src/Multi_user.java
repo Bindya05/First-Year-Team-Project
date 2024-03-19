@@ -185,6 +185,7 @@ public class Multi_user {
     /**
      * Adds a question to the list of the users incorrect questions
      * @param question The question object being added to the questions array
+     * @author Indya Ware
      */
     public void addQuestion(Question question) {
         // checks if the question is already in the list of questions loaded from the users file
@@ -198,6 +199,7 @@ public class Multi_user {
     /**
      * This method is used to save the questions that the user got incorrect to the users text file, so they can be
      * retrieved for the revision part of the project using loadIncorrectQuestions method
+     * @author Indya Ware
      */
     public void saveIncorrectQuestions() {
         // Opens a new writer to write to the file
@@ -218,6 +220,7 @@ public class Multi_user {
      * A method that loads all the user questions that they have got wrong from their designated file and stores them
      * in an array of question objects so that they can be used in the revision part of the project.
      * @return A list of Question objects loaded from the users file
+     * @author Indya Ware
      */
     public List<Question> loadIncorrectQuestions() {
         // Creates a new array to hold the questions that are loaded from the file.
@@ -250,7 +253,11 @@ public class Multi_user {
         return loadedQuestions;
     }
 
-
+    /**
+     * Returns the full name of the user, used in revision and quiz classes
+     * @return Full name of the user
+     * @author Indya Ware
+     */
     public String getFullName() {
         return firstname + " " + lastname;
     }
