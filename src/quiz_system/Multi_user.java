@@ -2,41 +2,61 @@ package quiz_system;
 import java.io.IOException;
 import java.io.PrintWriter;
 import java.util.NoSuchElementException;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Objects;
 import java.util.Scanner;
-
 /**
- * This class represents multi-user. It has methods relating to save username which consists of full name and date of birth(money and day).
+ * This class represents multi-user. It has methods relating to save username which consists of full name and date of birth(month and day).
  *
  * @author Everest Tian(Yueran Tian)
  */
 public class Multi_user {
     // create a Scanner object to get user's input
     static Scanner myScanner = new Scanner(System.in);
+    private String[] user;
     private String firstname;
     private String lastname;
     private String birthday;
+    private String fileName;
+    private File file;
+    private List<Question> questions;
+    private List<Question> newQuestions;
 
     /**
-     * This constructor sets all the internal fields
-     * @param firstname represents the first name of user
-     * @param lastname represents the last name of user
-     * @param birthday represents the date of birth(month and day).
+     * This is a constructor for the multi_user object containing the fields first name, last name and birthday
      */
     // constructor of Multi_user class
-    public Multi_user(String firstname, String lastname, String birthday) {
-        this.firstname = firstname;
-        this.lastname = lastname;
-        this.birthday = birthday;
-        storeUsername(this.firstname, this.lastname, this.birthday);
+    public Multi_user() {
+        user = getInstance();
+        this.firstname = user[0];
+        this.lastname = user[1];
+        this.birthday = user[2];
+        this.newQuestions = new ArrayList<>();
+        this.fileName = firstname + lastname + birthday +".txt";
+        // Creates a unique user file to store questions in
+        this.file = new File(fileName);
+        // Checks if the file exists
+        if (file.exists()) {
+            // If the file exists we load questions from the file
+            this.questions=loadIncorrectQuestions();
+        } else {
+            // If not we create a new file and make an empty array for the questions
+            try {
+                file.createNewFile();// Create a new file if it doesn't exist
+                this.questions = new ArrayList<>();
+            } catch (IOException e) {
+                e.printStackTrace();
+            }
+        }
     }
 
     /**
      * This method gets valid information by calling other relating methods to process users' input
-     * @return valid data to constructor to create instance of this class
+     * @return A String of all the users information, this is used when constructing the object
      */
     // method to create Multi_user instances
-    public static Multi_user getInstance() {
+    public static String[] getInstance() {
 
         // create an array save the value of name returned by validName()
         String[] fullName = validName();
@@ -44,10 +64,11 @@ public class Multi_user {
         // capitalize the first letter in first name and last name and assign them to the variables
         String firstname = capitalizeFirstLetter(fullName[0]);
         String lastname = capitalizeFirstLetter(fullName[1]);
+
         // assign birthday to a variable
         String birthday = validBirthday();
-        // safe to create a Multi_user object
-        return new Multi_user(firstname, lastname, birthday);
+
+        return new String[]{firstname,lastname,birthday};
     }
 
     /**
@@ -158,6 +179,7 @@ public class Multi_user {
         return dateOfBirth;
     }
 
+
     /**
      * This method creates a file whose name is username when creating instance objects.
      * @param firstname represents the first name of user
@@ -166,16 +188,15 @@ public class Multi_user {
      */
     // method to save the inputs of name and birthday to a file whose name is username
     public static void storeUsername(String firstname, String lastname, String birthday) {
-        String fileName = firstname + lastname + birthday + ".txt";
+        String fileName = firstname + lastname + birthday + ".json";
 
         // write the username to the file
-        try (PrintWriter writer = new PrintWriter(fileName)) {
-            writer.println(firstname + " " + lastname + " " + birthday);
+        try (FileWriter writer = new FileWriter(fileName)) {
+            writer.write("{}");
         } catch (IOException e) {
             System.out.println("Can't store it in " + fileName);
         }
     }
-
     /**
      * This method is used to capitalize the first letter
      * @param str represents the words whose first letter needs to be capitalized
@@ -184,6 +205,86 @@ public class Multi_user {
     // method to capitalize the first letter in firstname and lastname
     public static String capitalizeFirstLetter(String str) {
         return str.substring(0, 1).toUpperCase() + str.substring(1);
+    }
+
+    /**
+     * Adds a question to the list of the users incorrect questions
+     * @param question The question object being added to the questions array
+     * @author Indya Ware
+     */
+    public void addQuestion(Question question) {
+        // checks if the question is already in the list of questions loaded from the users file
+        if (!newQuestions.contains(question)) {
+            // If not it is added to the array of question objects
+            newQuestions.add(question);
+        }
+    }
+
+
+    /**
+     * This method is used to save the questions that the user got incorrect to the users text file, so they can be
+     * retrieved for the revision part of the project using loadIncorrectQuestions method
+     * @author Indya Ware
+     */
+    public void saveIncorrectQuestions() {
+        // Opens a new writer to write to the file
+        try (PrintWriter writer = new PrintWriter(new FileWriter(file))) {
+            // Loops through every question in the array of question objects
+            for (Question question : newQuestions) {
+                // Writes out all the fields of the question object to file line byb line
+                writer.println(question.getQuestionText());
+                writer.println(question.getOptions().toString());
+                writer.println(question.getCorrectAnswers().toString());
+            }
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+    }
+
+    /**
+     * A method that loads all the user questions that they have got wrong from their designated file and stores them
+     * in an array of question objects so that they can be used in the revision part of the project.
+     * @return A list of Question objects loaded from the users file
+     * @author Indya Ware
+     */
+    public List<Question> loadIncorrectQuestions() {
+        // Creates a new array to hold the questions that are loaded from the file.
+        List<Question> loadedQuestions = new ArrayList<>();
+        // Creates a new reader to be able to read the text file
+        try (BufferedReader reader = new BufferedReader(new FileReader(file))) {
+            String line;
+            // Loops through every line of the file until it reaches an empty line
+            while ((line = reader.readLine()) != null) {
+                // gets all the information for each question and saves it to a variable
+                String questionText = line;
+                String optionsString = reader.readLine();
+                String correctAnswersString = reader.readLine();
+
+                // Makes the options and correct answers int a list of strings to fit the format required by the class
+                List<String> options = Arrays.asList(optionsString.substring
+                        (1, optionsString.length() - 1).split(", "));
+                List<String> correctAnswers = Arrays.asList(correctAnswersString.substring
+                        (1, correctAnswersString.length() - 1).split(", "));
+
+                // Create a question object from the retrieved data
+                Question question = new Question(questionText, options, correctAnswers);
+                // Add the new question object to the list of loaded questions
+                loadedQuestions.add(question);
+            }
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+        // Returns the list of questions to the user
+        return loadedQuestions;
+    }
+
+    /**
+     * Returns the full name of the user, used in revision and quiz classes
+     * @return Full name of the user
+     * @author Indya Ware
+     */
+    public String getFullName() {
+        return firstname + " " + lastname;
     }
 
     /**
@@ -218,8 +319,9 @@ public class Multi_user {
     }
 
     public static void main(String[] args) {
-        getInstance();
+        Multi_user user = new Multi_user();
     }
+
 }
 
 

@@ -26,6 +26,7 @@ public class Question implements Serializable {
         this.userAnswer = "";
     }
 
+
     /**
      * Adds a new option to the question.
      * @param option The option to be added.

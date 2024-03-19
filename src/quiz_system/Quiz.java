@@ -16,12 +16,13 @@ public class Quiz {
      * Constructor for the quiz class, which will run a quiz for the user
      * @param qm Is an instance of the QuestionManager class used to access the questions for the quiz
      */
-    public Quiz(QuestionManager qm) {
-        questions = qm.getQuestions();
+    public Quiz(List<Question> questions) {
+        this.questions = questions;
         incorrectQuestions = new ArrayList<>();
         score = 0;
         scanner = new Scanner(System.in);
     }
+
 
     /**
      * Retrieves the user's answer for a given question.
@@ -65,11 +66,7 @@ public class Quiz {
      * and prints them out to the user. Tells the user whether they are correct or not and keeps score at the end
      * returns the score to the user
      */
-    public void RunQuiz() {
-        // Add student information input before starting the exam
-        System.out.println("Please enter your information before starting the test.");
-        Multi_user user = Multi_user.getInstance();
-
+    public void RunQuiz(Multi_user user) {
         for (Question question :  questions) {
             System.out.println(question.getQuestionText());
             List<String> options = question.getOptions();
@@ -99,9 +96,13 @@ public class Quiz {
                 System.out.println("Question: " + incorrectQuestion.getQuestionText());
                 System.out.println("Options: " + incorrectQuestion.getOptions());
                 System.out.println("Correct Answer(s): " + incorrectQuestion.getCorrectAnswers());
+                user.addQuestion(incorrectQuestion);
             }
+            user.saveIncorrectQuestions();
         }
     }
 
-
+    public int getScore() {
+        return score;
+    }
 }
