@@ -21,6 +21,7 @@ public class Multi_user {
     private String fileName;
     private File file;
     private List<Question> questions;
+    private List<Question> newQuestions;
 
     /**
      * This is a constructor for the multi_user object containing the fields first name, last name and birthday
@@ -31,6 +32,7 @@ public class Multi_user {
         this.firstname = user[0];
         this.lastname = user[1];
         this.birthday = user[2];
+        this.newQuestions = new ArrayList<>();
         this.fileName = firstname + lastname + birthday +".txt";
         // Creates a unique user file to store questions in
         this.file = new File(fileName);
@@ -211,9 +213,9 @@ public class Multi_user {
      */
     public void addQuestion(Question question) {
         // checks if the question is already in the list of questions loaded from the users file
-        if (!questions.contains(question)) {
+        if (!newQuestions.contains(question)) {
             // If not it is added to the array of question objects
-            questions.add(question);
+            newQuestions.add(question);
         }
     }
 
@@ -226,7 +228,7 @@ public class Multi_user {
         // Opens a new writer to write to the file
         try (PrintWriter writer = new PrintWriter(new FileWriter(file))) {
             // Loops through every question in the array of question objects
-            for (Question question : questions) {
+            for (Question question : newQuestions) {
                 // Writes out all the fields of the question object to file line byb line
                 writer.println(question.getQuestionText());
                 writer.println(question.getOptions().toString());
