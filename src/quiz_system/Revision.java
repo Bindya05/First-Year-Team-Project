@@ -1,4 +1,4 @@
-package src;
+package quiz_system;
 
 import java.util.ArrayList;
 import java.util.List;
