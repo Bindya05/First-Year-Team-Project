@@ -45,6 +45,10 @@ public class Revision {
         displayScore();
     }
 
+    private void displayScore() {
+        System.out.println("This is the end of the Revision Quiz.");
+        System.out.println("Your final score is: " + score);
+    }
 
     private void displayUnseenQuestions(List<Question> unseenQuestions, Multi_user user) {
         System.out.println("Part One: Unseen Questions");
