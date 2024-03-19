@@ -46,6 +46,21 @@ public class Revision {
     }
 
 
+    private void displayUnseenQuestions(List<Question> unseenQuestions, Multi_user user) {
+        System.out.println("Part One: Unseen Questions");
+        System.out.println("--------------------------");
+        Quiz quiz = new Quiz(unseenQuestions);
+        quiz.RunQuiz(user);
+        score += quiz.getScore();
+    }
+
+    private void displayIncorrectQuestions(List<Question> usersIncorrectQuestions, Multi_user user) {
+        System.out.println("Part Two: Previously Failed Questions");
+        System.out.println("-------------------------------------");
+        Quiz quiz = new Quiz(usersIncorrectQuestions);
+        quiz.RunQuiz(user);
+        score += quiz.getScore();
+    }
 
 
 }
