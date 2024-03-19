@@ -2,9 +2,9 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 import java.util.Scanner;
-import quiz_system.Question;
-import quiz_system.QuestionManager;
-import quiz_system.PenAndPaperGenerator;
+import src.Question;
+import src.QuestionManager;
+import src.PenAndPaperGenerator;
 
 /**
  * This class represents a test session where questions are presented to the user and scored.
@@ -18,7 +18,7 @@ public class Test {
      * Initializes the QuestionManager and Scanner, and loads questions from file.
      */
     public Test() {
-        questionManager = new QuestionManager();
+        questionManager = new src.QuestionManager();
         scanner = new Scanner(System.in);
         questionManager.loadQuestionsFromFile();
     }
