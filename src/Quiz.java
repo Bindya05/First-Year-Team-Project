@@ -102,5 +102,7 @@ public class Quiz {
         }
     }
 
-
+    public int getScore() {
+        return score;
+    }
 }
