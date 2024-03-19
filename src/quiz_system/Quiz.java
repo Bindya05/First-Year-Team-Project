@@ -16,8 +16,8 @@ public class Quiz {
      * Constructor for the quiz class, which will run a quiz for the user
      * @param qm Is an instance of the QuestionManager class used to access the questions for the quiz
      */
-    public Quiz(QuestionManager qm) {
-        questions = qm.getQuestions();
+    public Quiz(List<Question> questions) {
+        this.questions = questions;
         incorrectQuestions = new ArrayList<>();
         score = 0;
         scanner = new Scanner(System.in);
