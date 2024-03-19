@@ -1,9 +1,7 @@
-package src;
+package quiz_system;
 import java.io.FileWriter;
 import java.io.IOException;
 import java.util.List;
-import src.QuestionManager;
-import src.Question;
 
 
 /**
