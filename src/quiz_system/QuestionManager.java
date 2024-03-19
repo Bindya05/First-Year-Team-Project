@@ -28,8 +28,10 @@ public class QuestionManager {
     public QuestionManager() {
         questions = new ArrayList<>();
     }
-    //  load question from file
-    @Test
+    /**
+     * This is the method to load all the questions that have been saved to questions.dat file so they can be used
+     * for the quiz and revision quiz
+     */
     public void loadQuestionsFromFile() {
         try (ObjectInputStream inputStream = new ObjectInputStream(new FileInputStream("questions.dat"))) {
             questions = (List<Question>) inputStream.readObject();
@@ -38,16 +40,23 @@ public class QuestionManager {
         }
     }
 
-    //  save question to file
-    @Test
-    public void saveQuestionsToFile() {
+    /**
+     * This method is used to save all new questions being added to the questions.dat file so they cane be used later
+     * when the program is run again
+     */
+    private void saveQuestionsToFile() {
         try (ObjectOutputStream outputStream = new ObjectOutputStream(new FileOutputStream("questions.dat"))) {
             outputStream.writeObject(questions);
         } catch (IOException e) {
             e.printStackTrace();
         }
     }
-    //  add question
+
+    /**
+     * This method is used to add new questions that can be saved to the questions.dat file later on using the options
+     * in the CLI which is given to the user at the start of the program. It asks the user for the question text,
+     * whether it is single choice, multiple choice or free response and the answers to the questions.
+     */
     public void addQuestion() {
         System.out.print("Enter question text: ");
         String questionText = scanner.nextLine();
@@ -111,8 +120,10 @@ public class QuestionManager {
         questions.add(newQuestion);
         System.out.println("Question added successfully.");
     }
-    //  modify question
-    @Test
+
+    /**
+     * This method allows the user to edit questions taken from the questions.dat file.
+     */
     public void modifyQuestion() {
         if (questions.isEmpty()) {
             System.out.println("No questions available to modify.");
@@ -156,8 +167,9 @@ public class QuestionManager {
         System.out.println("Question modified successfully.");
     }
 
-    //  remove question
-    @Test
+    /**
+     * This method allows the user to remove questions from questions.dat file
+     */
     public void removeQuestion() {
         if (questions.isEmpty()) {
             System.out.println("No questions available to remove.");
@@ -176,8 +188,10 @@ public class QuestionManager {
         System.out.println("Question removed successfully.");
     }
 
-    //  list all questions
-    @Test
+    /**
+     * This method will list all the questions that have been loaded from questions.dat or added after the fact so that
+     * the user can see them. This is done on separate lines
+     */
     public void listQuestions() {
         if (questions.isEmpty()) {
             System.out.println("No questions available.");
