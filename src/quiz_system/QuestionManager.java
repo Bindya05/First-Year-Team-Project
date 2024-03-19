@@ -11,7 +11,7 @@ import org.junit.jupiter.api.Test;
  * It also provides functionality to list all questions and save/load them to/from a file.
  */
 public class QuestionManager {
-    private List<Question> questions;
+    private static List<Question> questions;
     private static Scanner scanner = new Scanner(System.in);
 
     /**
@@ -27,7 +27,6 @@ public class QuestionManager {
      */
     public QuestionManager() {
         questions = new ArrayList<>();
-
     }
     //  load question from file
     @Test
@@ -209,6 +208,7 @@ public class QuestionManager {
             System.out.println("5. Exit and save questions");
             System.out.println("6. Generate Paper Quiz");
             System.out.println("7. Run Quiz");
+            System.out.println("8. Run Revision Quiz");
             System.out.print("Enter your choice: ");
             int choice = scanner.nextInt();
             scanner.nextLine(); // consume newline
@@ -235,11 +235,15 @@ public class QuestionManager {
                     PenAndPaperGenerator.GeneratePaperQuiz(questionManager);
                     break;
                 case 7:
-                    Quiz quiz = new Quiz(questionManager);
+                    Quiz quiz = new Quiz(questions);
                     Multi_user user = new Multi_user();
                     quiz.RunQuiz(user);
+                    break;
+                case 8:
+                    Revision revision = new Revision(questions);
+                    revision.startRevision();
                 default:
-                    System.out.println("Invalid choice. Please enter a number between 1 and 7.");
+                    System.out.println("Invalid choice. Please enter a number between 1 and 8.");
             }
         }
     }
