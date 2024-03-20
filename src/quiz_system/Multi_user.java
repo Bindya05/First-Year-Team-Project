@@ -11,12 +11,11 @@ import java.util.*;
 public class Multi_user {
     // create a Scanner object to get user's input
     static Scanner myScanner = new Scanner(System.in);
-    private String[] user;
-    private String firstname;
-    private String lastname;
-    private String birthday;
-    private String fileName;
-    private File file;
+    private final String firstname;
+    private final String lastname;
+    private final String birthday;
+    private final File file;
+    private final String fileName;
     private List<Question> questions;
     private List<Question> newQuestions;
 
@@ -123,9 +122,6 @@ public class Multi_user {
             } // catch exception when input is invalid
             catch (IllegalArgumentException e) {
                 System.out.println("The input of username shouldn't be more than 32 words each part or empty, please type in again.");
-            } // catch exception when input is empty
-            catch (NoSuchElementException e) {
-                System.out.println("The input of username shouldn't be more than 32 words each part or empty, please type in again.");
             } // catch other exception
             catch (Exception e) {
                 System.out.println("Something else went wrong.");
@@ -214,9 +210,6 @@ public class Multi_user {
 
             } // catch exception when input is invalid
             catch (IllegalArgumentException e) {
-                System.out.println("The input of date of birth cannot be empty and should be 4 digits.");
-            } // catch exception when input is empty
-            catch (NoSuchElementException e) {
                 System.out.println("The input of date of birth cannot be empty and should be 4 digits.");
             } // catch other exception
             catch (Exception e) {
