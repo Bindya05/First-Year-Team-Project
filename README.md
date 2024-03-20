@@ -5,3 +5,18 @@ This coursework develops a Java application for generating and taking quizzes in
 
 ## How to use 
 
+The script QuestionManager.java holds an executable main method, which launches a command line interface. From there, you can pick one of eight options:
+
+- 1 ) Add Question to Quiz data
+- 2 ) Modify Question in Quiz data
+- 3 ) Remove Question from Quiz data
+- 4 ) List all current Quiz Questions
+- 5 ) Exit the CLI and save all Quiz data
+- 6 ) Generate a TXT file containing all questions in a pen-and-paper format
+- 7 ) Run the interactive Quiz
+- 8 ) Run the interactive Quiz in Revision Mode, which tests you on new or previously incorrect questions
+
+## Testing
+
+There are several unit test classes that make use of the JUnit library to run. These are in the test directory.
+
