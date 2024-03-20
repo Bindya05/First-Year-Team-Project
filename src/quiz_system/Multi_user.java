@@ -24,11 +24,10 @@ public class Multi_user {
      * This is a constructor for the multi_user object containing the fields first name, last name and birthday
      */
     // constructor of Multi_user class
-    public Multi_user() {
-        user = getInstance();
-        this.firstname = user[0];
-        this.lastname = user[1];
-        this.birthday = user[2];
+    public Multi_user(String firstname, String lastname, String birthday) {
+        this.firstname = firstname;
+        this.lastname = lastname;
+        this.birthday = birthday;
         this.newQuestions = new ArrayList<>();
         this.fileName = firstname + lastname + birthday +".txt";
         // Creates a unique user file to store questions in
@@ -53,7 +52,7 @@ public class Multi_user {
      * @return A String of all the users information, this is used when constructing the object
      */
     // method to create Multi_user instances
-    public static String[] getInstance() {
+    public static Multi_user getInstance() {
 
         // create an array save the value of name returned by validName()
         String[] fullName = validName();
@@ -65,7 +64,11 @@ public class Multi_user {
         // assign birthday to a variable
         String birthday = validBirthday();
 
-        return new String[]{firstname,lastname,birthday};
+        /*return new String[]{firstname,lastname,birthday};
+
+         */
+
+        return new Multi_user(firstname, lastname, birthday);
     }
 
     /**
@@ -387,7 +390,7 @@ public class Multi_user {
     }
 
     public static void main(String[] args) {
-        Multi_user user = new Multi_user();
+        getInstance();
     }
 
 }

@@ -36,7 +36,7 @@ public class Revision {
      */
     public void startRevision() {
         // Create a new user
-        Multi_user user = new Multi_user();
+        Multi_user user = Multi_user.getInstance();
         // Get the users incorrect questions
         usersIncorrectQuestions = user.loadIncorrectQuestions();
         // Loops through all questions loaded from questions.dat and compares it to the users incorrect questions
