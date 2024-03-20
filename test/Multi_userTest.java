@@ -5,6 +5,11 @@ import quiz_system.Multi_user;
 
 import java.io.File;
 
+/**
+ * This class tests the methods in Multi_user class. There are valid tests and boundary tests for name input name and birthday.
+ *
+ * @author Everest Tian(Yueran Tian)
+ */
 public class Multi_userTest {
 
     @AfterClass
@@ -45,12 +50,14 @@ public class Multi_userTest {
 
     @Test
     public void emptyName() {
+        System.out.println("\nTest for empty name");
         String emptyName = "";
         Multi_user.validName(emptyName);
     }
 
     @Test
     public void invalidName() {
+        System.out.println("\nTest for invalid name");
         String invalidName = "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa";
         Multi_user.validName(invalidName);
     }
@@ -64,12 +71,14 @@ public class Multi_userTest {
 
     @Test
     public void emptyBirthday() {
+        System.out.println("Test for empty birthday");
         String emptyBirthday = "";
         Multi_user.validBirthday(emptyBirthday);
     }
 
     @Test
     public void invalidBirthday() {
+        System.out.println("\nTest for invalid birthday");
         String invalidBirthday = "123456";
         Multi_user.validBirthday(invalidBirthday);
     }

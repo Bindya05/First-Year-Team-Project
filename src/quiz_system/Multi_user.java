@@ -175,7 +175,7 @@ public class Multi_user {
             }
         } // catch exception when input is invalid
         catch (IllegalArgumentException e) {
-            System.out.println("The input of username should be less than 20 words each part, please type in again.");
+            System.out.println("The input of username cannot be empty and should be less than 20 words each part, please type in again.");
         } // catch other exception
         catch (Exception e) {
             System.out.println("Something else went wrong.");
@@ -259,7 +259,7 @@ public class Multi_user {
      */
     // method to save the inputs of name and birthday to a file whose name is username
     public static void storeUsername(String firstname, String lastname, String birthday) {
-        String fileName = firstname + lastname + birthday + ".json";
+        String fileName = firstname + lastname + birthday + ".txt";
 
         // write the username to the file
         try (FileWriter writer = new FileWriter(fileName)) {

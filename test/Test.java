@@ -28,8 +28,8 @@ public class Test {
         Multi_user user = Multi_user.getInstance();
 
         System.out.println("Welcome to the Test!");
-        Quiz q = new Quiz(questionManager);
-        q.RunQuiz();
+        Quiz q = new Quiz(questionManager.getQuestions());
+        q.RunQuiz(user);
         // Matthew: Adding my own test code for the Paper quiz generation here ;P
         PenAndPaperGenerator.GeneratePaperQuiz(questionManager);
     }
