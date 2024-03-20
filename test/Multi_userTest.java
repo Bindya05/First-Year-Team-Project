@@ -104,13 +104,13 @@ public class Multi_userTest {
     }
 
     @Test
-    public void testToString() {
+    public void ToString() {
         Multi_user test1 = new Multi_user("Everest", "Tian", "1123");
         Assert.assertEquals(test1.toString(), "Everest Tian 1123");
     }
 
     @Test
-    public void testEquals() {
+    public void Equals() {
         Multi_user test1 = new Multi_user("Everest", "Tian", "1123");
         Multi_user test2 = new Multi_user("Everest", "Tian", "1123");
         Multi_user test3 = new Multi_user("Ever", "Tian", "1123");
@@ -119,9 +119,15 @@ public class Multi_userTest {
     }
 
     @Test
-    public void testHashCode() {
+    public void HashCode() {
         Multi_user test1 = new Multi_user("Everest", "Tian", "1123");
         Multi_user test2 = new Multi_user("Everest", "Tian", "1123");
         Assert.assertEquals(test1.hashCode(), test2.hashCode());
+    }
+
+    @Test
+    public void getFullName() {
+        Multi_user test1 = new Multi_user("Everest", "Tian", "1123");
+        Assert.assertEquals(test1.getFullName(), "Everest Tian");
     }
 }
