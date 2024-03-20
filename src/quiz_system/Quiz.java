@@ -14,7 +14,7 @@ public class Quiz {
 
     /**
      * Constructor for the quiz class, which will run a quiz for the user
-     * @param qm Is an instance of the QuestionManager class used to access the questions for the quiz
+     * @param questions is an instance of the QuestionManager class used to access the questions for the quiz
      */
     public Quiz(List<Question> questions) {
         this.questions = questions;

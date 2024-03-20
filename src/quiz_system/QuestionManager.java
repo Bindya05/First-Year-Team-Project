@@ -1,9 +1,9 @@
 package quiz_system;
+
+import java.io.*;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Scanner;
-import java.io.*;
-import org.junit.jupiter.api.Test;
 
 
 /**
@@ -250,7 +250,7 @@ public class QuestionManager {
                     break;
                 case 7:
                     Quiz quiz = new Quiz(questions);
-                    Multi_user user = new Multi_user();
+                    Multi_user user = Multi_user.getInstance();
                     quiz.RunQuiz(user);
                     break;
                 case 8:

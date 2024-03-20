@@ -5,6 +5,11 @@ import quiz_system.Multi_user;
 
 import java.io.File;
 
+/**
+ * This class tests the methods in Multi_user class. There are valid tests and boundary tests for name input name and birthday.
+ *
+ * @author Everest Tian(Yueran Tian)
+ */
 public class Multi_userTest {
 
     @AfterClass
@@ -29,109 +34,53 @@ public class Multi_userTest {
 
     @Test
     public void getInstance() {
-        /* Please run this method separately to show its test.
-
-        // simulate user's input
-        String simulatedInput = "Everest Tian\n1123\n";
-        System.setIn(new ByteArrayInputStream(simulatedInput.getBytes()));
-
-        Multi_user user = Multi_user.getInstance();
-
-        Assert.assertNotNull(user);
-
-         */
+        /*
+        This method is simply a combination of multiple methods to return and modify the data required to create an object of the class, so I won't test it.
+        */
     }
 
     @Test
     public void validName() {
-        /* Please run this method separately to show its test.
-
-        // simulate user's input from keyboard
-        String simulatedInput = "Everest Tian\n";
-        System.setIn(new java.io.ByteArrayInputStream(simulatedInput.getBytes()));
-
-        String[] result = Multi_user.validName();
+        // valid name with space character
+        String name = "   Everest Tian    ";
+        String[] result = Multi_user.validName(name);
         Assert.assertEquals("Everest", result[0]);
         Assert.assertEquals("Tian", result[1]);
-
-        // show the message that input is valid
-        if ("Everest".equals(result[0]) && "Tian".equals(result[1])) {
-            System.out.println("valid input.");
-        }
-
-         */
-        System.out.println("valid name");
     }
 
     @Test
     public void emptyName() {
-        /* Please run this method separately to show its test.
-
-        String simulatedInput2 = "\n";
-        System.setIn(new java.io.ByteArrayInputStream(simulatedInput2.getBytes()));
-        // Multi_user.validName();
-        // It will prompt user to input again until not empty and valid. This will be an infinite loop, so I don't execute it.
-
-         */
-        System.out.println("Empty input");
+        System.out.println("\nTest for empty name");
+        String emptyName = "";
+        Multi_user.validName(emptyName);
     }
 
     @Test
     public void invalidName() {
-        /* Please run this method separately to show its test.
-
-        String simulatedInput3 = "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\n";
-        System.setIn(new java.io.ByteArrayInputStream(simulatedInput3.getBytes()));
-        // Multi_user.validName();
-        // It will prompt user to input again until valid. This will be an infinite loop, so I don't execute it.
-
-         */
-        System.out.println("Invalid input");
+        System.out.println("\nTest for invalid name");
+        String invalidName = "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa";
+        Multi_user.validName(invalidName);
     }
-
 
     @Test
     public void validBirthday() {
-        System.out.println("valid birthday");
-        /* Please run this method separately to show its test.
-
-        // simulate user's input from keyboard
-        String simulatedInput1 = "1123\n";
-        System.setIn(new java.io.ByteArrayInputStream(simulatedInput1.getBytes()));
-
-        String result = Multi_user.validBirthday();
+        String validBirthday = "1123";
+        String result = Multi_user.validBirthday(validBirthday);
         Assert.assertEquals("1123", result);
-        // print the message that input is valid
-        if ("1123".equals(result)) {
-            System.out.println("Input successfully.");
-        }
-         */
     }
 
     @Test
     public void emptyBirthday() {
-        System.out.println("Empty input");
-        /* Please run this method separately to show its test.
-
-        String simulatedInput2 = "\n";
-        System.setIn(new java.io.ByteArrayInputStream(simulatedInput2.getBytes()));
-        // Multi_user.validBirthday();
-        // It will prompt user to input again until not empty and valid. Running it here would result in infinite loop, so I didn't execute it.
-
-         */
+        System.out.println("Test for empty birthday");
+        String emptyBirthday = "";
+        Multi_user.validBirthday(emptyBirthday);
     }
 
     @Test
     public void invalidBirthday() {
-        System.out.println("Invalid input");
-        /* Please run this method separately to show its test.
-
-        // String simulatedInput3 = "123456\n";
-        // System.setIn(new java.io.ByteArrayInputStream(simulatedInput3.getBytes()));
-        // Multi_user.validBirthday();
-        // It will prompt user to input again until not empty and valid. Running it here would result in infinite loop, so I didn't execute it.
-
-         */
+        System.out.println("\nTest for invalid birthday");
+        String invalidBirthday = "123456";
+        Multi_user.validBirthday(invalidBirthday);
     }
 
     @Test

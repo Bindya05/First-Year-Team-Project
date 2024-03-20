@@ -1,8 +1,7 @@
-package test;
-import src.QuestionManager;
-import src.PenAndPaperGenerator;
-import src.Quiz;
-import src.Multi_user;
+import quiz_system.Multi_user;
+import quiz_system.PenAndPaperGenerator;
+import quiz_system.QuestionManager;
+import quiz_system.Quiz;
 
 /**
  * This class represents a test session where questions are presented to the user and scored.
@@ -16,7 +15,7 @@ public class Test {
      * Initializes the QuestionManager and Scanner, and loads questions from file.
      */
     public Test() {
-        questionManager = new src.QuestionManager();
+        questionManager = new QuestionManager();
     }
 
     /**
@@ -29,8 +28,8 @@ public class Test {
         Multi_user user = Multi_user.getInstance();
 
         System.out.println("Welcome to the Test!");
-        Quiz q = new Quiz(questionManager);
-        q.RunQuiz();
+        Quiz q = new Quiz(questionManager.getQuestions());
+        q.RunQuiz(user);
         // Matthew: Adding my own test code for the Paper quiz generation here ;P
         PenAndPaperGenerator.GeneratePaperQuiz(questionManager);
     }

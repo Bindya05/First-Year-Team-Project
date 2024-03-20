@@ -1,25 +1,21 @@
 package quiz_system;
-import java.io.IOException;
-import java.io.PrintWriter;
-import java.util.NoSuchElementException;
-import java.util.ArrayList;
-import java.util.List;
-import java.util.Objects;
-import java.util.Scanner;
+
+import java.io.*;
+import java.util.*;
+
 /**
- * This class represents multi-user. It has methods relating to save username which consists of full name and date of birth(month and day).
+ * This class represents multi-user. It has methods relating to save username which consists of full name and date of birth(month and day). I also added some methods with the same name but needing parameter for testing.
  *
  * @author Everest Tian(Yueran Tian)
  */
 public class Multi_user {
     // create a Scanner object to get user's input
     static Scanner myScanner = new Scanner(System.in);
-    private String[] user;
-    private String firstname;
-    private String lastname;
-    private String birthday;
-    private String fileName;
-    private File file;
+    private final String firstname;
+    private final String lastname;
+    private final String birthday;
+    private final File file;
+    private final String fileName;
     private List<Question> questions;
     private List<Question> newQuestions;
 
@@ -27,11 +23,10 @@ public class Multi_user {
      * This is a constructor for the multi_user object containing the fields first name, last name and birthday
      */
     // constructor of Multi_user class
-    public Multi_user() {
-        user = getInstance();
-        this.firstname = user[0];
-        this.lastname = user[1];
-        this.birthday = user[2];
+    public Multi_user(String firstname, String lastname, String birthday) {
+        this.firstname = firstname;
+        this.lastname = lastname;
+        this.birthday = birthday;
         this.newQuestions = new ArrayList<>();
         this.fileName = firstname + lastname + birthday +".txt";
         // Creates a unique user file to store questions in
@@ -56,7 +51,7 @@ public class Multi_user {
      * @return A String of all the users information, this is used when constructing the object
      */
     // method to create Multi_user instances
-    public static String[] getInstance() {
+    public static Multi_user getInstance() {
 
         // create an array save the value of name returned by validName()
         String[] fullName = validName();
@@ -68,7 +63,11 @@ public class Multi_user {
         // assign birthday to a variable
         String birthday = validBirthday();
 
-        return new String[]{firstname,lastname,birthday};
+        /*return new String[]{firstname,lastname,birthday};
+
+         */
+
+        return new Multi_user(firstname, lastname, birthday);
     }
 
     /**
@@ -123,9 +122,6 @@ public class Multi_user {
             } // catch exception when input is invalid
             catch (IllegalArgumentException e) {
                 System.out.println("The input of username shouldn't be more than 32 words each part or empty, please type in again.");
-            } // catch exception when input is empty
-            catch (NoSuchElementException e) {
-                System.out.println("The input of username shouldn't be more than 32 words each part or empty, please type in again.");
             } // catch other exception
             catch (Exception e) {
                 System.out.println("Something else went wrong.");
@@ -136,6 +132,54 @@ public class Multi_user {
         // return an array in which first element is first name and second one is last name
         return elements;
     }
+
+    /**
+     * This is a method taking name as a parameter to be used for testing specifically
+     * @param name represents the full name of user
+     * @return a string array comprised of first name and last name.
+     */
+    public static String[] validName(String name) {
+        // initialize the array
+        String[] elements = new String[2];
+
+        try {
+            // Removing all whitespaces at the beginning and the end of the string
+            name = name.trim();
+
+            // Get all substrings separated by whitespaces
+            elements = name.split("\\s+");
+
+            // A name should have two substrings
+            if (elements.length != 2) throw new IllegalArgumentException();
+
+            // iterate every part of the name
+            for (String word : elements) {
+
+                // every word of name should contain no more than 20 words
+                if (word.length() >= 20) throw new IllegalArgumentException();
+
+                // iterate every character in name
+                for (int i = 0; i < word.length(); i++) {
+                    char c = word.charAt(i);
+
+                        /* Checking whether each character is in the "A-Z" or "a-z" range,
+                           and return false immediately as soon as the first character
+                           out of this range is detected. */
+                    if (!(((c >= 65) && (c <= 90)) || ((c >= 97) && (c <= 122))))
+                        throw new IllegalArgumentException();
+                }
+            }
+        } // catch exception when input is invalid
+        catch (IllegalArgumentException e) {
+            System.out.println("The input of username cannot be empty and should be less than 20 words each part, please type in again.");
+        } // catch other exception
+        catch (Exception e) {
+            System.out.println("Something else went wrong.");
+        }
+        // return an array in which first element is first name and second one is last name
+        return elements;
+    }
+
 
     /**
      * This method checks whether the birthday input is valid and not empty.
@@ -167,9 +211,6 @@ public class Multi_user {
             } // catch exception when input is invalid
             catch (IllegalArgumentException e) {
                 System.out.println("The input of date of birth cannot be empty and should be 4 digits.");
-            } // catch exception when input is empty
-            catch (NoSuchElementException e) {
-                System.out.println("The input of date of birth cannot be empty and should be 4 digits.");
             } // catch other exception
             catch (Exception e) {
                 System.out.println("Something else went wrong.");
@@ -179,6 +220,29 @@ public class Multi_user {
         return dateOfBirth;
     }
 
+    /**
+     * This is a method taking birthday as a parameter to be used for testing specifically
+     * @param dateOfBirth represents the birthday(month and day) of user
+     * @return a string of date of birth(month and day)
+     */
+    // method to check if birth of date is valid
+    public static String validBirthday(String dateOfBirth) {
+            try {
+                // Removing all whitespaces at the beginning and the end of the string
+                dateOfBirth = dateOfBirth.trim();
+
+                // throw an exception when birthday input is not 4 digits
+                if (dateOfBirth.length() != 4) throw new IllegalArgumentException();
+
+            } // catch exception when input is invalid
+            catch (IllegalArgumentException e) {
+                System.out.println("The input of date of birth cannot be empty and should be 4 digits.");
+            } // catch other exception
+            catch (Exception e) {
+                System.out.println("Something else went wrong.");
+            }
+        return dateOfBirth;
+    }
 
     /**
      * This method creates a file whose name is username when creating instance objects.
@@ -188,7 +252,7 @@ public class Multi_user {
      */
     // method to save the inputs of name and birthday to a file whose name is username
     public static void storeUsername(String firstname, String lastname, String birthday) {
-        String fileName = firstname + lastname + birthday + ".json";
+        String fileName = firstname + lastname + birthday + ".txt";
 
         // write the username to the file
         try (FileWriter writer = new FileWriter(fileName)) {
@@ -316,10 +380,6 @@ public class Multi_user {
     @Override
     public int hashCode() {
         return Objects.hash(firstname, lastname, birthday);
-    }
-
-    public static void main(String[] args) {
-        Multi_user user = new Multi_user();
     }
 
 }
