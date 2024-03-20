@@ -389,10 +389,6 @@ public class Multi_user {
         return Objects.hash(firstname, lastname, birthday);
     }
 
-    public static void main(String[] args) {
-        getInstance();
-    }
-
 }
 
 
