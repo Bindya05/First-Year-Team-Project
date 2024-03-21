@@ -171,6 +171,10 @@ public class UserRecordManager {
         }
     }
 
+    /**
+     * run the function by input commands
+     * @param args
+     */
     public static void main(String[] args) {
         Scanner scanner = new Scanner(System.in);
         String commandLine = "";
@@ -212,11 +216,18 @@ public class UserRecordManager {
         }
     }
 
+    /**
+     * change the pass score
+     * @param score
+     */
     private static void updateScore(int score) {
         PASS_SCORE = score;
         System.out.printf("The pass score threshold has already been updated to %d%n", score);
     }
 
+    /**
+     * show user's summary of test
+     */
     private static void printAllResult() {
         List<String> usernameList = getAllUsernames();
         for (String username : usernameList) {
@@ -254,6 +265,12 @@ public class UserRecordManager {
         }
     }
 
+    /**
+     * show the details of user and test as a table
+     *
+     * @param username
+     * @param testId
+     */
     private static void printDetailResult(String username, int testId) {
         TestRecord testRecord = readUserTestRecordByTestId(username, testId);
         if (testRecord == null) {
