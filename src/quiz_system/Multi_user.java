@@ -28,6 +28,8 @@ public class Multi_user {
         this.lastname = lastname;
         this.birthday = birthday;
         this.newQuestions = new ArrayList<>();
+        this.id = firstname + lastname + birthday;
+
         this.fileName = firstname + lastname + birthday +".txt";
         // Creates a unique user file to store questions in
         this.file = new File(fileName);
@@ -44,6 +46,7 @@ public class Multi_user {
                 e.printStackTrace();
             }
         }
+        storeUsername(this.firstname, this.lastname, this.birthday);
     }
 
     /**
