@@ -1,5 +1,6 @@
 package quiz_system;
 
+import java.util.InputMismatchException;
 import java.util.Scanner;
 
 import static quiz_system.QuestionManager.questions;
@@ -23,7 +24,13 @@ public class Main {
             System.out.println("  7. Run Quiz");
             System.out.println("  8. Run Revision Quiz");
             System.out.print("Enter your choice: ");
-            int choice = scanner.nextInt();
+            int choice = 0;
+            try{
+                choice = scanner.nextInt();
+            }
+            catch(InputMismatchException e){
+                System.out.println("The input was not an integer.");
+            }
             scanner.nextLine(); // consume newline
 
             switch (choice) {

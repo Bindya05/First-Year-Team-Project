@@ -35,7 +35,7 @@ public class Quiz {
             System.out.print("Enter your answer: ");
         } else {
             // For multiple-choice questions
-            System.out.print("Enter your answer(s) separated by commas (e.g., 1,2): ");
+            System.out.print("Enter your answer(s) separated by commas (the content, not the option number): ");
         }
         return scanner.nextLine();
     }

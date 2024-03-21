@@ -69,7 +69,7 @@ public class Question implements Serializable {
      * @param answer The correct answer to be added.
      */
     public void addCorrectAnswer(String answer) {
-        correctAnswers.add(answer);
+        correctAnswers.add(answer.toLowerCase().trim());
     }
 
     /**
