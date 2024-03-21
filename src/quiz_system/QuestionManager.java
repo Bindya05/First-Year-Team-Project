@@ -1,9 +1,7 @@
 package quiz_system;
 
 import java.io.*;
-import java.util.ArrayList;
-import java.util.List;
-import java.util.Scanner;
+import java.util.*;
 
 
 /**
@@ -65,7 +63,15 @@ public class QuestionManager {
         System.out.println("2. Multiple Choice");
         System.out.println("3. Free Response");
         System.out.print("Enter your choice: ");
-        int questionType = scanner.nextInt();
+        int questionType = 0;
+        try{
+            questionType = scanner.nextInt();
+        }
+        catch(InputMismatchException e){
+            System.out.println("The input was not an integer. Returning to main menu...");
+            scanner.nextLine(); //consume newline
+            return;
+        }
         scanner.nextLine(); // consume newline
 
         List<String> options = new ArrayList<>();
@@ -75,7 +81,15 @@ public class QuestionManager {
             case 1:
                 // Single choice question
                 System.out.print("Please enter the number of options: ");
-                int numOptions = scanner.nextInt();
+                int numOptions = 0;
+                try{
+                    numOptions = scanner.nextInt();
+                }
+                catch(InputMismatchException e){
+                    System.out.println("The input was not an integer. Returning to main menu...");
+                    scanner.nextLine(); //consume newline
+                    return;
+                }
                 scanner.nextLine(); // consume newline
 
                 for (int i = 0; i < numOptions; i++) {
@@ -84,12 +98,22 @@ public class QuestionManager {
                 }
 
                 System.out.print("Enter the correct answer(content): ");
-                correctAnswers.add(scanner.nextLine());
+                String ans;
+                ans = scanner.nextLine();
+                correctAnswers.add(ans.toLowerCase().trim());
                 break;
             case 2:
                 // Multiple choice question
                 System.out.print("Please enter the number of options: ");
-                int numOptionsMultiple = scanner.nextInt();
+                int numOptionsMultiple = 0;
+                try{
+                    numOptionsMultiple = scanner.nextInt();
+                }
+                catch(InputMismatchException e){
+                    System.out.println("The input was not an integer. Returning to main menu...");
+                    scanner.nextLine(); //consume newline
+                    return;
+                }
                 scanner.nextLine(); // consume newline
 
                 for (int i = 0; i < numOptionsMultiple; i++) {
@@ -98,18 +122,26 @@ public class QuestionManager {
                 }
 
                 System.out.print("Please enter the number of correct answers: ");
-                int numCorrectAnswers = scanner.nextInt();
+                int numCorrectAnswers = 0;
+                try{
+                    numCorrectAnswers = scanner.nextInt();
+                }
+                catch(InputMismatchException e){
+                    System.out.println("The input was not an integer. Returning to main menu...");
+                    scanner.nextLine(); //consume newline
+                    return;
+                }
                 scanner.nextLine(); // consume newline
 
                 for (int i = 0; i < numCorrectAnswers; i++) {
                     System.out.print("Enter the correct answer " + (i + 1) + "(content): ");
-                    correctAnswers.add(scanner.nextLine());
+                    correctAnswers.add(scanner.nextLine().toLowerCase().trim());
                 }
                 break;
             case 3:
                 // Free response question
                 System.out.print("Enter the correct answer: ");
-                correctAnswers.add(scanner.nextLine());
+                correctAnswers.add(scanner.nextLine().toLowerCase().trim());
                 break;
             default:
                 System.out.println("Invalid question type. Question not added.");
@@ -131,7 +163,15 @@ public class QuestionManager {
         }
 
         System.out.print("Enter the question number to modify (1-" + questions.size() + "): ");
-        int index = scanner.nextInt();
+        int index = 0;
+        try{
+            index = scanner.nextInt();
+        }
+        catch(InputMismatchException e){
+            System.out.println("The input was not an integer. Returning to main menu...");
+            scanner.nextLine(); //consume newline
+            return;
+        }
         scanner.nextLine(); // consume newline
         if (index < 1 || index > questions.size()) {
             System.out.println("Invalid question number.");
@@ -160,7 +200,7 @@ public class QuestionManager {
             System.out.print("Enter the new correct answer " + (i + 1) + " (or press Enter to keep the same): ");
             String newAnswer = scanner.nextLine();
             if (!newAnswer.isEmpty()) {
-                correctAnswers.set(i, newAnswer);
+                correctAnswers.set(i, newAnswer.toLowerCase().trim());
             }
         }
 
@@ -177,7 +217,15 @@ public class QuestionManager {
         }
 
         System.out.print("Enter the question number to remove (1-" + questions.size() + "): ");
-        int index = scanner.nextInt();
+        int index = 0;
+        try{
+            index = scanner.nextInt();
+        }
+        catch(InputMismatchException e){
+            System.out.println("The input was not an integer. Returning to main menu...");
+            scanner.nextLine(); //consume newline
+            return;
+        }
         scanner.nextLine(); // consume newline
         if (index < 1 || index > questions.size()) {
             System.out.println("Invalid question number.");
