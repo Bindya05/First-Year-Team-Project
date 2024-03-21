@@ -1,14 +1,15 @@
-import quiz_system.Multi_user;
-import quiz_system.PenAndPaperGenerator;
-import quiz_system.QuestionManager;
-import quiz_system.Quiz;
-
+package test;
+import src.quiz_system.Multi_user;
+import src.quiz_system.PenAndPaperGenerator;
+import src.quiz_system.QuestionManager;
+import src.quiz_system.Quiz;
+import src.quiz_system.Summary;
 /**
  * This class represents a test session where questions are presented to the user and scored.
  */
 public class Test {
     private QuestionManager questionManager;
-
+    private Summary summary;
 
     /**
      * Constructs a Test object.
@@ -16,6 +17,7 @@ public class Test {
      */
     public Test() {
         questionManager = new QuestionManager();
+        summary = new src.quiz_system.Summary();
     }
 
     /**
@@ -28,7 +30,7 @@ public class Test {
         Multi_user user = Multi_user.getInstance();
 
         System.out.println("Welcome to the Test!");
-        Quiz q = new Quiz(questionManager.getQuestions());
+        Quiz q = new Quiz(questionManager, summary);
         q.RunQuiz(user);
         // Matthew: Adding my own test code for the Paper quiz generation here ;P
         PenAndPaperGenerator.GeneratePaperQuiz(questionManager);

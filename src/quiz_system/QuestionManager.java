@@ -1,4 +1,4 @@
-package quiz_system;
+package src.quiz_system;
 
 import java.io.*;
 import java.util.*;
@@ -30,7 +30,7 @@ public class QuestionManager {
      * This is the method to load all the questions that have been saved to questions.dat file so they can be used
      * for the quiz and revision quiz
      */
-    public void loadQuestionsFromFile() {
+    public static void loadQuestionsFromFile() {
         try (ObjectInputStream inputStream = new ObjectInputStream(new FileInputStream("questions.dat"))) {
             questions = (List<Question>) inputStream.readObject();
         } catch (IOException | ClassNotFoundException e) {

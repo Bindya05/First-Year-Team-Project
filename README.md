@@ -7,7 +7,7 @@ This coursework develops a Java application for generating and taking quizzes in
 ### Main Menu
 
 
-The script QuestionManager.java holds an executable main method, which launches a command line interface. From there, you can pick one of eight options:
+The film main.java, which launches a command line interface. From there, you can pick one of eight options:
 
 - 1 ) Add Question to Quiz data
 - 2 ) Modify Question in Quiz data
