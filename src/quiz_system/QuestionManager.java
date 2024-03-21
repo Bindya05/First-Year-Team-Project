@@ -11,7 +11,7 @@ import java.util.Scanner;
  * It also provides functionality to list all questions and save/load them to/from a file.
  */
 public class QuestionManager {
-    private static List<Question> questions;
+    static List<Question> questions;
     private static Scanner scanner = new Scanner(System.in);
 
     /**
@@ -44,7 +44,7 @@ public class QuestionManager {
      * This method is used to save all new questions being added to the questions.dat file so they cane be used later
      * when the program is run again
      */
-    private void saveQuestionsToFile() {
+    void saveQuestionsToFile() {
         try (ObjectOutputStream outputStream = new ObjectOutputStream(new FileOutputStream("questions.dat"))) {
             outputStream.writeObject(questions);
         } catch (IOException e) {
@@ -200,65 +200,6 @@ public class QuestionManager {
 
         for (int i = 0; i < questions.size(); i++) {
             System.out.println("Question " + (i + 1) + ": " + questions.get(i).getQuestionText());
-        }
-    }
-
-    /**
-     * The main method to run the Question Manager program.
-     * @param args Command-line arguments (not used).
-     */
-
-
-    public static void main(String[] args) {
-        QuestionManager questionManager = new QuestionManager();
-
-        questionManager.loadQuestionsFromFile();
-
-        while (true) {
-            System.out.println("1. Add Question");
-            System.out.println("2. Modify Question");
-            System.out.println("3. Remove Question");
-            System.out.println("4. List Questions");
-            System.out.println("5. Exit and save questions");
-            System.out.println("6. Generate Paper Quiz");
-            System.out.println("7. Run Quiz");
-            System.out.println("8. Run Revision Quiz");
-            System.out.print("Enter your choice: ");
-            int choice = scanner.nextInt();
-            scanner.nextLine(); // consume newline
-
-            switch (choice) {
-                case 1:
-                    questionManager.addQuestion();
-                    break;
-                case 2:
-                    questionManager.modifyQuestion();
-                    break;
-                case 3:
-                    questionManager.removeQuestion();
-                    break;
-                case 4:
-                    questionManager.listQuestions();
-                    break;
-                case 5:
-                    questionManager.saveQuestionsToFile();
-                    System.out.println("Exiting...");
-                    System.exit(0);
-                    break;
-                case 6:
-                    PenAndPaperGenerator.GeneratePaperQuiz(questionManager);
-                    break;
-                case 7:
-                    Quiz quiz = new Quiz(questions);
-                    Multi_user user = Multi_user.getInstance();
-                    quiz.RunQuiz(user);
-                    break;
-                case 8:
-                    Revision revision = new Revision(questions);
-                    revision.startRevision();
-                default:
-                    System.out.println("Invalid choice. Please enter a number between 1 and 8.");
-            }
         }
     }
 }
