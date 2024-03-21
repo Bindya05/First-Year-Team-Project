@@ -15,8 +15,8 @@ public class Multi_user {
     private final String birthday;
     private final File file;
     private final String fileName;
-    private List<Question> questions;
-    private List<Question> newQuestions;
+    private List<src.quiz_system.Question> questions;
+    private List<src.quiz_system.Question> newQuestions;
     private String id;
 
     /**
@@ -279,7 +279,7 @@ public class Multi_user {
      * @param question The question object being added to the questions array
      * @author Indya Ware
      */
-    public void addQuestion(Question question) {
+    public void addQuestion(src.quiz_system.Question question) {
         // checks if the question is already in the list of questions loaded from the users file
         if (!newQuestions.contains(question)) {
             // If not it is added to the array of question objects
@@ -297,7 +297,7 @@ public class Multi_user {
         // Opens a new writer to write to the file
         try (PrintWriter writer = new PrintWriter(new FileWriter(file))) {
             // Loops through every question in the array of question objects
-            for (Question question : newQuestions) {
+            for (src.quiz_system.Question question : newQuestions) {
                 // Writes out all the fields of the question object to file line byb line
                 writer.println(question.getQuestionText());
                 writer.println(question.getOptions().toString());
@@ -314,9 +314,9 @@ public class Multi_user {
      * @return A list of Question objects loaded from the users file
      * @author Indya Ware
      */
-    public List<Question> loadIncorrectQuestions() {
+    public List<src.quiz_system.Question> loadIncorrectQuestions() {
         // Creates a new array to hold the questions that are loaded from the file.
-        List<Question> loadedQuestions = new ArrayList<>();
+        List<src.quiz_system.Question> loadedQuestions = new ArrayList<>();
         // Creates a new reader to be able to read the text file
         try (BufferedReader reader = new BufferedReader(new FileReader(file))) {
             String line;
@@ -334,7 +334,7 @@ public class Multi_user {
                         (1, correctAnswersString.length() - 1).split(", "));
 
                 // Create a question object from the retrieved data
-                Question question = new Question(questionText, options, correctAnswers);
+                src.quiz_system.Question question = new src.quiz_system.Question(questionText, options, correctAnswers);
                 // Add the new question object to the list of loaded questions
                 loadedQuestions.add(question);
             }

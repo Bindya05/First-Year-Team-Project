@@ -1,15 +1,11 @@
+package src.quiz_system;
+
 import org.junit.AfterClass;
 import org.junit.Assert;
 import org.junit.BeforeClass;
 import org.junit.Test;
-import quiz_system.Multi_user;
-import quiz_system.Question;
-import quiz_system.QuestionManager;
 
-import java.io.DataInputStream;
 import java.io.File;
-import java.io.InputStream;
-import java.util.ArrayList;
 import java.util.List;
 
 public class RevisionTest {

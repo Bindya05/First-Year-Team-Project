@@ -1,9 +1,6 @@
-package test;
-import org.junit.AfterClass;
+package src.quiz_system;
 import org.junit.Assert;
 import org.junit.Test;
-import src.quiz_system.PenAndPaperGenerator;
-import src.quiz_system.QuestionManager;
 
 import java.io.File;
 import java.io.FileWriter;

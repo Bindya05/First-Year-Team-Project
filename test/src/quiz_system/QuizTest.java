@@ -1,7 +1,7 @@
+package src.quiz_system;
+
 import org.junit.Assert;
 import org.junit.Test;
-import quiz_system.Question;
-import quiz_system.Quiz;
 
 import java.util.ArrayList;
 import java.util.List;

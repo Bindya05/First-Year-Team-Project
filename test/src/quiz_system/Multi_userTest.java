@@ -1,8 +1,7 @@
-package test;
+package src.quiz_system;
 import org.junit.AfterClass;
 import org.junit.Assert;
 import org.junit.Test;
-import src.quiz_system.Multi_user;
 
 import java.io.File;
 

@@ -4,7 +4,7 @@ import java.util.Scanner;
 
 class Report {
     public static void main(String[] args) {
-        Summary summary = new Summary();
+        src.quiz_system.Summary summary = new src.quiz_system.Summary();
         summary.printAllUserIdsAndQuizIds();
 
         Scanner scanner = new Scanner(System.in);
