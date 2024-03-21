@@ -13,20 +13,22 @@ public class Main {
         questionManager.loadQuestionsFromFile();
 
         while (true) {
-            System.out.println("1. Add Question");
-            System.out.println("2. Modify Question");
-            System.out.println("3. Remove Question");
-            System.out.println("4. List Questions");
-            System.out.println("5. Exit and save questions");
-            System.out.println("6. Generate Paper Quiz");
-            System.out.println("7. Run Quiz");
-            System.out.println("8. Run Revision Quiz");
+            System.out.println("\nMenu");
+            System.out.println("  1. Add Question");
+            System.out.println("  2. Modify Question");
+            System.out.println("  3. Remove Question");
+            System.out.println("  4. List Questions");
+            System.out.println("  5. Exit and save questions");
+            System.out.println("  6. Generate Paper Quiz");
+            System.out.println("  7. Run Quiz");
+            System.out.println("  8. Run Revision Quiz");
             System.out.print("Enter your choice: ");
             int choice = scanner.nextInt();
             scanner.nextLine(); // consume newline
 
             switch (choice) {
                 case 1:
+                    System.out.println();
                     questionManager.addQuestion();
                     break;
                 case 2:
