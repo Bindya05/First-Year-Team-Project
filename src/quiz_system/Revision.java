@@ -10,10 +10,10 @@ import java.util.List;
  * @author Indya Ware
  */
 public class Revision {
-    private List<Question> usersIncorrectQuestions;
-    private List<Question> questions;
+    private List<src.quiz_system.Question> usersIncorrectQuestions;
+    private List<src.quiz_system.Question> questions;
     private int score;
-    private List<Question> unseenQuestions;
+    private List<src.quiz_system.Question> unseenQuestions;
 
 
     /**
@@ -22,7 +22,7 @@ public class Revision {
      * @param questions A list of all the questions loaded from questions.dat from the question manager
      * @author Indya Ware
      */
-    public Revision(List<Question> questions){
+    public Revision(List<src.quiz_system.Question> questions){
         this.questions = questions;
         this.usersIncorrectQuestions = new ArrayList<>();
         this.unseenQuestions = new ArrayList<>();
@@ -36,15 +36,15 @@ public class Revision {
      */
     public void startRevision() {
         // Create a new user
-        Multi_user user = Multi_user.getInstance();
+        src.quiz_system.Multi_user user = src.quiz_system.Multi_user.getInstance();
         // Get the users incorrect questions
         usersIncorrectQuestions = user.loadIncorrectQuestions();
         // Loops through all questions loaded from questions.dat and compares it to the users incorrect questions
-        for (Question question :  questions) {
+        for (src.quiz_system.Question question :  questions) {
             // boolean value which will change if the user has got the current question wrong before
             boolean found = false;
             String questionName = question.getQuestionText();
-            for (Question incorrectQuestion : usersIncorrectQuestions) {
+            for (src.quiz_system.Question incorrectQuestion : usersIncorrectQuestions) {
                 String questionNameIncorrect = incorrectQuestion.getQuestionText();
                 // checks if the questions are the same
                 if (questionName.equals(questionNameIncorrect)) {
@@ -95,12 +95,12 @@ public class Revision {
      *                   to their file
      * @author Indya Ware
      */
-    private void displayUnseenQuestions(List<Question> unseenQuestions, Multi_user user) {
+    private void displayUnseenQuestions(List<src.quiz_system.Question> unseenQuestions, src.quiz_system.Multi_user user) {
         // Tells the user this is the first part of the quiz
         System.out.println("Part One: Unseen Questions");
         System.out.println("--------------------------");
         // Creates a new quiz object to run the unseen questions through
-        Quiz quiz = new Quiz(unseenQuestions);
+        src.quiz_system.Quiz quiz = new src.quiz_system.Quiz(unseenQuestions);
         quiz.RunQuiz(user);
         // Adds the score after the users taken the quiz to the score field which will be the users final score
         score += quiz.getScore();
@@ -116,12 +116,12 @@ public class Revision {
      *             to their file
      * @author Indya Ware
      */
-    private void displayIncorrectQuestions(List<Question> usersIncorrectQuestions, Multi_user user) {
+    private void displayIncorrectQuestions(List<src.quiz_system.Question> usersIncorrectQuestions, src.quiz_system.Multi_user user) {
         // Tells the user this is the second part of the quiz
         System.out.println("Part Two: Previously Failed Questions");
         System.out.println("-------------------------------------");
         // Creates a new quiz object to run the incorrect questions through
-        Quiz quiz = new Quiz(usersIncorrectQuestions);
+        src.quiz_system.Quiz quiz = new src.quiz_system.Quiz(usersIncorrectQuestions);
         quiz.RunQuiz(user);
         // Adds the score after the users taken the quiz to the score field which will be the users final score
         score += quiz.getScore();
