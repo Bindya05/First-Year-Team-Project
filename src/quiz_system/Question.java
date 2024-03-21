@@ -2,6 +2,7 @@ package quiz_system;
 
 import java.io.Serializable;
 import java.util.List;
+import java.util.Objects;
 
 /**
  * This class represents a question in a quiz. It contains the question text, options, correct answers,
@@ -44,6 +45,16 @@ public class Question implements Serializable {
         if (index >= 0 && index < options.size()) {
             options.set(index, newOption);
         }
+    }
+
+    @Override
+    public boolean equals(Object obj){
+        return hashCode() == obj.hashCode();
+    }
+
+    @Override
+    public int hashCode(){
+        return Objects.hash(questionText, correctAnswers, options);
     }
 
     /**
