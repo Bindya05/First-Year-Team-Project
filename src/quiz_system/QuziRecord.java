@@ -3,7 +3,7 @@ package src.quiz_system;
 import java.io.Serializable;
 import java.util.List;
 
-class QuizRecord implements Serializable {
+public class QuziRecord implements Serializable {
     private String userId;
     private String quizId;
     private long totalTime; // Total quiz time in seconds
@@ -12,7 +12,7 @@ class QuizRecord implements Serializable {
     private List<Question> questions; // List of questions including user answers
 
     // Constructor
-    public QuizRecord(String userId, String quizId, long totalTime, int score, List<Question> questions) {
+    public QuziRecord(String userId, String quizId, long totalTime, int score, List<Question> questions) {
         this.userId = userId;
         this.quizId = quizId;
         this.totalTime = totalTime;
