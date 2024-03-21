@@ -1,0 +1,67 @@
+package quiz_system;
+
+import java.util.Scanner;
+
+import static quiz_system.QuestionManager.questions;
+
+public class Main {
+    static Scanner scanner = new Scanner(System.in);
+    static QuestionManager questionManager = new QuestionManager();
+
+    public static void main(String[] args) {
+
+        questionManager.loadQuestionsFromFile();
+
+        while (true) {
+            System.out.println("\nMenu");
+            System.out.println("  1. Add Question");
+            System.out.println("  2. Modify Question");
+            System.out.println("  3. Remove Question");
+            System.out.println("  4. List Questions");
+            System.out.println("  5. Exit and save questions");
+            System.out.println("  6. Generate Paper Quiz");
+            System.out.println("  7. Run Quiz");
+            System.out.println("  8. Run Revision Quiz");
+            System.out.print("Enter your choice: ");
+            int choice = scanner.nextInt();
+            scanner.nextLine(); // consume newline
+
+            switch (choice) {
+                case 1:
+                    System.out.println();
+                    questionManager.addQuestion();
+                    break;
+                case 2:
+                    questionManager.modifyQuestion();
+                    break;
+                case 3:
+                    questionManager.removeQuestion();
+                    break;
+                case 4:
+                    questionManager.listQuestions();
+                    break;
+                case 5:
+                    questionManager.saveQuestionsToFile();
+                    System.out.println("Exiting...");
+                    System.exit(0);
+                    break;
+                case 6:
+                    PenAndPaperGenerator.GeneratePaperQuiz(questionManager);
+                    break;
+                case 7:
+                    Quiz quiz = new Quiz(questions);
+                    Multi_user user = Multi_user.getInstance();
+                    quiz.RunQuiz(user);
+                    break;
+                case 8:
+                    Revision revision = new Revision(questions);
+                    revision.startRevision();
+                default:
+                    System.out.println("Invalid choice. Please enter a number between 1 and 8.");
+            }
+        }
+    }
+}
+
+
+

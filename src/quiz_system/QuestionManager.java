@@ -11,7 +11,7 @@ import java.util.Scanner;
  * It also provides functionality to list all questions and save/load them to/from a file.
  */
 public class QuestionManager {
-    private static List<Question> questions;
+    static List<Question> questions;
     private static Scanner scanner = new Scanner(System.in);
 
     /**
@@ -44,7 +44,7 @@ public class QuestionManager {
      * This method is used to save all new questions being added to the questions.dat file so they cane be used later
      * when the program is run again
      */
-    private void saveQuestionsToFile() {
+    void saveQuestionsToFile() {
         try (ObjectOutputStream outputStream = new ObjectOutputStream(new FileOutputStream("questions.dat"))) {
             outputStream.writeObject(questions);
         } catch (IOException e) {
@@ -58,7 +58,7 @@ public class QuestionManager {
      * whether it is single choice, multiple choice or free response and the answers to the questions.
      */
     public void addQuestion() {
-        System.out.print("Enter question text: ");
+        System.out.print("Please enter the question: ");
         String questionText = scanner.nextLine();
         System.out.println("Choose question type:");
         System.out.println("1. Single Choice");
@@ -74,41 +74,41 @@ public class QuestionManager {
         switch (questionType) {
             case 1:
                 // Single choice question
-                System.out.print("Enter number of options: ");
+                System.out.print("Please enter the number of options: ");
                 int numOptions = scanner.nextInt();
                 scanner.nextLine(); // consume newline
 
                 for (int i = 0; i < numOptions; i++) {
-                    System.out.print("Enter option " + (i + 1) + ": ");
+                    System.out.print("Enter the option " + (i + 1) + ": ");
                     options.add(scanner.nextLine());
                 }
 
-                System.out.print("Enter correct answer: ");
+                System.out.print("Enter the correct answer(content): ");
                 correctAnswers.add(scanner.nextLine());
                 break;
             case 2:
                 // Multiple choice question
-                System.out.print("Enter number of options: ");
+                System.out.print("Please enter the number of options: ");
                 int numOptionsMultiple = scanner.nextInt();
                 scanner.nextLine(); // consume newline
 
                 for (int i = 0; i < numOptionsMultiple; i++) {
-                    System.out.print("Enter option " + (i + 1) + ": ");
+                    System.out.print("Enter the option " + (i + 1) + ": ");
                     options.add(scanner.nextLine());
                 }
 
-                System.out.print("Enter number of correct answers: ");
+                System.out.print("Please enter the number of correct answers: ");
                 int numCorrectAnswers = scanner.nextInt();
                 scanner.nextLine(); // consume newline
 
                 for (int i = 0; i < numCorrectAnswers; i++) {
-                    System.out.print("Enter correct answer " + (i + 1) + ": ");
+                    System.out.print("Enter the correct answer " + (i + 1) + "(content): ");
                     correctAnswers.add(scanner.nextLine());
                 }
                 break;
             case 3:
                 // Free response question
-                System.out.print("Enter correct answer: ");
+                System.out.print("Enter the correct answer: ");
                 correctAnswers.add(scanner.nextLine());
                 break;
             default:
@@ -130,7 +130,7 @@ public class QuestionManager {
             return;
         }
 
-        System.out.print("Enter question number to modify (1-" + questions.size() + "): ");
+        System.out.print("Enter the question number to modify (1-" + questions.size() + "): ");
         int index = scanner.nextInt();
         scanner.nextLine(); // consume newline
         if (index < 1 || index > questions.size()) {
@@ -140,7 +140,7 @@ public class QuestionManager {
 
         Question currentQuestion = questions.get(index - 1);
 
-        System.out.print("Enter new question text (or press Enter to keep the same): ");
+        System.out.print("Enter the new question text (or press Enter to keep the same): ");
         String newQuestionText = scanner.nextLine();
         if (!newQuestionText.isEmpty()) {
             currentQuestion.setQuestionText(newQuestionText);
@@ -148,7 +148,7 @@ public class QuestionManager {
 
         List<String> options = currentQuestion.getOptions();
         for (int i = 0; i < options.size(); i++) {
-            System.out.print("Enter new option " + (i + 1) + " (or press Enter to keep the same): ");
+            System.out.print("Enter the new option " + (i + 1) + " (or press Enter to keep the same): ");
             String newOption = scanner.nextLine();
             if (!newOption.isEmpty()) {
                 currentQuestion.modifyOption(i, newOption);
@@ -157,7 +157,7 @@ public class QuestionManager {
 
         List<String> correctAnswers = currentQuestion.getCorrectAnswers();
         for (int i = 0; i < correctAnswers.size(); i++) {
-            System.out.print("Enter new correct answer " + (i + 1) + " (or press Enter to keep the same): ");
+            System.out.print("Enter the new correct answer " + (i + 1) + " (or press Enter to keep the same): ");
             String newAnswer = scanner.nextLine();
             if (!newAnswer.isEmpty()) {
                 correctAnswers.set(i, newAnswer);
@@ -176,7 +176,7 @@ public class QuestionManager {
             return;
         }
 
-        System.out.print("Enter question number to remove (1-" + questions.size() + "): ");
+        System.out.print("Enter the question number to remove (1-" + questions.size() + "): ");
         int index = scanner.nextInt();
         scanner.nextLine(); // consume newline
         if (index < 1 || index > questions.size()) {
@@ -200,65 +200,6 @@ public class QuestionManager {
 
         for (int i = 0; i < questions.size(); i++) {
             System.out.println("Question " + (i + 1) + ": " + questions.get(i).getQuestionText());
-        }
-    }
-
-    /**
-     * The main method to run the Question Manager program.
-     * @param args Command-line arguments (not used).
-     */
-
-
-    public static void main(String[] args) {
-        QuestionManager questionManager = new QuestionManager();
-
-        questionManager.loadQuestionsFromFile();
-
-        while (true) {
-            System.out.println("1. Add Question");
-            System.out.println("2. Modify Question");
-            System.out.println("3. Remove Question");
-            System.out.println("4. List Questions");
-            System.out.println("5. Exit and save questions");
-            System.out.println("6. Generate Paper Quiz");
-            System.out.println("7. Run Quiz");
-            System.out.println("8. Run Revision Quiz");
-            System.out.print("Enter your choice: ");
-            int choice = scanner.nextInt();
-            scanner.nextLine(); // consume newline
-
-            switch (choice) {
-                case 1:
-                    questionManager.addQuestion();
-                    break;
-                case 2:
-                    questionManager.modifyQuestion();
-                    break;
-                case 3:
-                    questionManager.removeQuestion();
-                    break;
-                case 4:
-                    questionManager.listQuestions();
-                    break;
-                case 5:
-                    questionManager.saveQuestionsToFile();
-                    System.out.println("Exiting...");
-                    System.exit(0);
-                    break;
-                case 6:
-                    PenAndPaperGenerator.GeneratePaperQuiz(questionManager);
-                    break;
-                case 7:
-                    Quiz quiz = new Quiz(questions);
-                    Multi_user user = Multi_user.getInstance();
-                    quiz.RunQuiz(user);
-                    break;
-                case 8:
-                    Revision revision = new Revision(questions);
-                    revision.startRevision();
-                default:
-                    System.out.println("Invalid choice. Please enter a number between 1 and 8.");
-            }
         }
     }
 }
