@@ -2,3 +2,5 @@
 out/
 .txt/
 *.iml
+/questions.dat
+/quizRecords.ser
