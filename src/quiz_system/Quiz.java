@@ -1,4 +1,4 @@
-package quiz_system;
+package src.quiz_system;
 
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -11,17 +11,28 @@ public class Quiz {
     private List<Question> questions;
     private int score;
     private Scanner scanner;
-
+    private QuestionManager questionManager;
+    private Summary summary;
+    private long totalTime;
     /**
      * Constructor for the quiz class, which will run a quiz for the user
-     * @param questions is an instance of the QuestionManager class used to access the questions for the quiz
+     * @param qm is an instance of the QuestionManager class used to access the questions for the quiz
      */
-    public Quiz(List<Question> questions) {
-        this.questions = questions;
+    public Quiz(QuestionManager qm, Summary summary) {
+        this.questions = qm.getQuestions();
         incorrectQuestions = new ArrayList<>();
         score = 0;
         scanner = new Scanner(System.in);
+        this.totalTime = 0;
+        this.summary = summary;
+        QuestionManager.loadQuestionsFromFile();
     }
+    public Quiz(List<Question> questions) {
+        this.questions = questions;
+
+    }
+
+
 
 
     /**
@@ -100,9 +111,21 @@ public class Quiz {
             }
             user.saveIncorrectQuestions();
         }
+        String userId = user.getId(); // Get the user ID
+        String quizId = "Quiz_" + System.currentTimeMillis(); // Generate a quiz ID based on the current time or use another method
+        // Create a QuizRecord object
+        QuziRecord quizRecord = new QuziRecord(userId, quizId, totalTime / 1000, score, questions); // Note: convert total time to seconds
+        saveQuizResult(quizRecord);
     }
-
+    private void saveQuizResult(QuziRecord quizRecord) {
+        // Directly use the Summary instance to add and save the quiz record
+        this.summary.addQuizRecord(quizRecord);
+    }
+    public long getTotalTime() {
+        return totalTime;
+    }
     public int getScore() {
         return score;
     }
+
 }

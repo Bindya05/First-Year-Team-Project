@@ -1,5 +1,4 @@
-package quiz_system;
-
+package src.quiz_system;
 import java.io.*;
 import java.util.*;
 
@@ -18,6 +17,7 @@ public class Multi_user {
     private final String fileName;
     private List<Question> questions;
     private List<Question> newQuestions;
+    private String id;
 
     /**
      * This is a constructor for the multi_user object containing the fields first name, last name and birthday
@@ -28,6 +28,8 @@ public class Multi_user {
         this.lastname = lastname;
         this.birthday = birthday;
         this.newQuestions = new ArrayList<>();
+        this.id = firstname + lastname + birthday;
+
         this.fileName = firstname + lastname + birthday +".txt";
         // Creates a unique user file to store questions in
         this.file = new File(fileName);
@@ -44,6 +46,7 @@ public class Multi_user {
                 e.printStackTrace();
             }
         }
+        storeUsername(this.firstname, this.lastname, this.birthday);
     }
 
     /**
@@ -382,6 +385,10 @@ public class Multi_user {
         return Objects.hash(firstname, lastname, birthday);
     }
 
+
+    public String getId() {
+        return id; // 或生成基于firstname和lastname的ID
+    }
 }
 
 

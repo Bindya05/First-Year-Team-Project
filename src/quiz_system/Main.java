@@ -1,14 +1,14 @@
-package quiz_system;
+package src.quiz_system;
 
 import java.util.InputMismatchException;
 import java.util.Scanner;
 
-import static quiz_system.QuestionManager.questions;
+import static src.quiz_system.QuestionManager.questions;
 
 public class Main {
     static Scanner scanner = new Scanner(System.in);
     static QuestionManager questionManager = new QuestionManager();
-
+    static Summary summary = new Summary();
     public static void main(String[] args) {
 
         questionManager.loadQuestionsFromFile();
@@ -56,7 +56,7 @@ public class Main {
                     PenAndPaperGenerator.GeneratePaperQuiz(questionManager);
                     break;
                 case 7:
-                    Quiz quiz = new Quiz(questions);
+                    Quiz quiz = new Quiz(questionManager, summary);
                     Multi_user user = Multi_user.getInstance();
                     quiz.RunQuiz(user);
                     break;
