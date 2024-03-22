@@ -3,11 +3,11 @@ package src.quiz_system;
 import java.util.Scanner;
 
 class Report {
-    public static void showLog() {
+    public static void showLog(Scanner scanner) {
         src.quiz_system.Summary summary = new src.quiz_system.Summary();
         summary.printAllUserIdsAndQuizIds();
 
-        Scanner scanner = new Scanner(System.in);
+        //Scanner scanner = new Scanner(System.in);
         System.out.println("Enter a user ID to view their quizzes, or type 'exit' to quit:");
         String userIdInput = scanner.nextLine();
         while (!userIdInput.equalsIgnoreCase("exit")) {
@@ -21,6 +21,6 @@ class Report {
             System.out.println("Enter a user ID to view their quizzes, or type 'exit' to quit:");
             userIdInput = scanner.nextLine();
         }
-        scanner.close();
+        //scanner.close();
     }
 }

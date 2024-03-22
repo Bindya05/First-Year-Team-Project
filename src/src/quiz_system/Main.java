@@ -29,6 +29,7 @@ public class Main {
             int choice = 0;
             try{
                 choice = scanner.nextInt();
+
             }
             catch(InputMismatchException e){
                 System.out.println("The input was not an integer.");
@@ -70,8 +71,8 @@ public class Main {
                     revision.startRevision();
                     break;
                 case 9:
-                    Report.showLog();
-                    System.exit(0);
+                    Report.showLog(scanner);
+                    //System.exit(0);
                 default:
                     System.out.println("Invalid choice. Please enter a number between 1 and 8.");
             }
