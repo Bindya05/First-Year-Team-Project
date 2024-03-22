@@ -1,6 +1,7 @@
 package src.quiz_system;
 
 import java.util.InputMismatchException;
+import java.util.NoSuchElementException;
 import java.util.Scanner;
 
 import static src.quiz_system.QuestionManager.questions;
@@ -31,6 +32,9 @@ public class Main {
             }
             catch(InputMismatchException e){
                 System.out.println("The input was not an integer.");
+            }
+            catch(NoSuchElementException e){
+                System.out.println("There was no such element");
             }
             scanner.nextLine(); // consume newline
 

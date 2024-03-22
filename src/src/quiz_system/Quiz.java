@@ -29,7 +29,11 @@ public class Quiz {
     }
     public Quiz(List<Question> questions) {
         this.questions = questions;
-
+        score = 0;
+        scanner = new Scanner(System.in);
+        incorrectQuestions = new ArrayList<>();
+        this.totalTime = 0;
+        this.summary = new Summary();
     }
 
 

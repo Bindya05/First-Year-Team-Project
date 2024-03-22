@@ -259,7 +259,7 @@ public class Multi_user {
 
         // write the username to the file
         try (FileWriter writer = new FileWriter(fileName)) {
-            writer.write("{}");
+            //writer.write("{}");
         } catch (IOException e) {
             System.out.println("Can't store it in " + fileName);
         }
