@@ -1,4 +1,4 @@
-package src;
+package src.anotherLog;
 
 import java.io.*;
 import java.util.ArrayList;

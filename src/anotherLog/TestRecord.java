@@ -1,4 +1,6 @@
-package src;
+package src.anotherLog;
+
+import src.anotherLog.QuestionAnswerRecord;
 
 import java.util.ArrayList;
 import java.util.List;

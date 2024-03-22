@@ -1,4 +1,4 @@
-package src;
+package src.anotherLog;
 
 /**
  * This class record the result of one test.

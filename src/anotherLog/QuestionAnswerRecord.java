@@ -1,4 +1,4 @@
-package src;
+package src.anotherLog;
 
 /**
  * This class record the all question and answer records to be saved locally.
