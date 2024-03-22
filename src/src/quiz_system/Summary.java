@@ -2,6 +2,9 @@ package src.quiz_system;
 import java.io.*;
 import java.util.*;
 
+/**
+ * This is a class which creates some methods to use in Report class
+ */
 public class Summary implements Serializable {
     // Use a Map to store lists of QuizRecord objects by userId
     private Map<String, List<QuizRecord>> quizRecords;
@@ -71,7 +74,6 @@ public class Summary implements Serializable {
 
         for (Question question : record.getQuestions()) {
             System.out.println("Question: " + question.getQuestionText());
-            System.out.println("Your Answer: " + question.getUserAnswer());
             System.out.println("Correct Answer(s): " + String.join(", ", question.getCorrectAnswers()));
             System.out.println("----------------------------");
         }
@@ -89,6 +91,4 @@ public class Summary implements Serializable {
             System.out.println("----------------------------");
         }
     }
-
-    // Other necessary methods, such as generating summary reports, viewing detailed reviews, etc.
 }

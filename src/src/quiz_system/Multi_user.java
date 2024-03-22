@@ -371,7 +371,7 @@ public class Multi_user {
 
 
     public String getId() {
-        return id; // 或生成基于firstname和lastname的ID
+        return id;
     }
 }
 

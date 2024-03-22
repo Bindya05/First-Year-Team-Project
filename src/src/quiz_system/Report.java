@@ -2,6 +2,9 @@ package src.quiz_system;
 
 import java.util.Scanner;
 
+/**
+ * This is a class to execute the log information to the console
+ */
 class Report {
     public static void showLog(Scanner scanner) {
         src.quiz_system.Summary summary = new src.quiz_system.Summary();

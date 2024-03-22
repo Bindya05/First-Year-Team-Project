@@ -6,6 +6,10 @@ import java.util.Scanner;
 
 import static src.quiz_system.QuestionManager.questions;
 
+/**
+ * This is class to implement all the features of the class in the src.quiz_system
+ */
+
 public class Main {
     static Scanner scanner = new Scanner(System.in);
     static QuestionManager questionManager = new QuestionManager();

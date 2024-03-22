@@ -3,6 +3,9 @@ package src.quiz_system;
 import java.io.Serializable;
 import java.util.List;
 
+/**
+ * This is a class to record the log of quiz.
+ */
 public class QuizRecord implements Serializable {
     private String userId;
     private String quizId;
