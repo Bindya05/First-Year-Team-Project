@@ -11,7 +11,7 @@ We store the added questions in a database and save them in 'question.txt'. Afte
 ### Main Menu
 
 
-The film main.java, which launches a command line interface. From there, you can pick one of nine options:
+The main runnable class is main.java, which launches a command line interface. From there, you can pick one of nine options:
 
 - 1 ) Add Question to Quiz data
 - 2 ) Modify Question in Quiz data
