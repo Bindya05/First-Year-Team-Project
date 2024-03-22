@@ -6,6 +6,8 @@ import org.junit.BeforeClass;
 import org.junit.Test;
 
 import java.io.File;
+import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
 
 public class RevisionTest {
@@ -19,7 +21,8 @@ public class RevisionTest {
         qm = new QuestionManager();
         qm.loadQuestionsFromFile();
         Multi_user user = new Multi_user("Test", "User", "2512");
-        user.addQuestion(qm.getQuestions().get(0));
+        user.addQuestion(new Question("test question", Arrays.asList("Option1", "Option2"), Arrays.asList("Option2")));
+
         user.saveIncorrectQuestions();
     }
 
@@ -30,7 +33,7 @@ public class RevisionTest {
     public void CheckCorrectUserAnswers(){
         Multi_user user = new Multi_user("Test", "User", "2512");
         List<Question> userQuestions = user.loadIncorrectQuestions();
-        List<Question> allQuestions = qm.getQuestions();
+        //List<Question> allQuestions = qm.getQuestions();
         Assert.assertTrue(userQuestions.size() > 0);
     }
 

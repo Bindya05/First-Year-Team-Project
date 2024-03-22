@@ -36,17 +36,17 @@ public class Multi_user {
         // Checks if the file exists
         if (file.exists()) {
             // If the file exists we load questions from the file
-            this.questions=loadIncorrectQuestions();
+            this.newQuestions=loadIncorrectQuestions();
         } else {
             // If not we create a new file and make an empty array for the questions
             try {
                 file.createNewFile();// Create a new file if it doesn't exist
-                this.questions = new ArrayList<>();
+                this.newQuestions = new ArrayList<>();
             } catch (IOException e) {
                 e.printStackTrace();
             }
         }
-        storeUsername(this.firstname, this.lastname, this.birthday);
+        //storeUsername(this.firstname, this.lastname, this.birthday);
     }
 
     /**
@@ -246,24 +246,6 @@ public class Multi_user {
             }
         return dateOfBirth;
     }
-
-    /**
-     * This method creates a file whose name is username when creating instance objects.
-     * @param firstname represents the first name of user
-     * @param lastname represents the last name of user
-     * @param birthday represents the date of birth(day and month)
-     */
-    // method to save the inputs of name and birthday to a file whose name is username
-    public static void storeUsername(String firstname, String lastname, String birthday) {
-        String fileName = firstname + lastname + birthday + ".txt";
-
-        // write the username to the file
-        try (FileWriter writer = new FileWriter(fileName)) {
-            //writer.write("{}");
-        } catch (IOException e) {
-            System.out.println("Can't store it in " + fileName);
-        }
-    }
     /**
      * This method is used to capitalize the first letter
      * @param str represents the words whose first letter needs to be capitalized
@@ -299,9 +281,11 @@ public class Multi_user {
             // Loops through every question in the array of question objects
             for (src.quiz_system.Question question : newQuestions) {
                 // Writes out all the fields of the question object to file line byb line
+                System.out.println(question.getQuestionText());
                 writer.println(question.getQuestionText());
                 writer.println(question.getOptions().toString());
                 writer.println(question.getCorrectAnswers().toString());
+
             }
         } catch (IOException e) {
             e.printStackTrace();

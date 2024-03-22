@@ -83,19 +83,19 @@ public class Multi_userTest {
         Multi_user.validBirthday(invalidBirthday);
     }
 
-    @Test
-    public void storeUsername() {
-        String firstname = "to";
-        String lastname = "test";
-        String birthday = "0101";
-        String expectedFileName = "ToTest0101.txt";
-        Multi_user.storeUsername(firstname, lastname, birthday);
-
-        // create a file object with expected name
-        File file = new File(expectedFileName);
-        // check if the file exists
-        Assert.assertTrue(file.exists());
-    }
+//    @Test
+//    public void storeUsername() {
+//        String firstname = "to";
+//        String lastname = "test";
+//        String birthday = "0101";
+//        String expectedFileName = "ToTest0101.txt";
+//        Multi_user.storeUsername(firstname, lastname, birthday);
+//
+//        // create a file object with expected name
+//        File file = new File(expectedFileName);
+//        // check if the file exists
+//        Assert.assertTrue(file.exists());
+//    }
 
     @Test
     public void capitalizeFirstLetter() {
