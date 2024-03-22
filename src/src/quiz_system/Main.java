@@ -71,7 +71,7 @@ public class Main {
                     break;
                 case 9:
                     Report.showLog();
-                    break;
+                    System.exit(0);
                 default:
                     System.out.println("Invalid choice. Please enter a number between 1 and 8.");
             }
