@@ -29,7 +29,7 @@ Usernames should be your name, separated by a space (first name and surname only
 
 ### Interactive Quiz
 
-A quiz question may have one or multiple correct answers, or may require you to input a small amount of text.
+A quiz question may have one or multiple correct answers, or may require you to input a small amount of text. The passing score is 60 points. Each question is worth one point. For multiple-choice questions, you need to answer all options correctly to score. 
 
 ## Testing
 
