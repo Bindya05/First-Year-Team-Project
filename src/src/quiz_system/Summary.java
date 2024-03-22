@@ -4,14 +4,14 @@ import java.util.*;
 
 public class Summary implements Serializable {
     // Use a Map to store lists of QuizRecord objects by userId
-    private Map<String, List<QuziRecord>> quizRecords;
+    private Map<String, List<QuizRecord>> quizRecords;
 
     public Summary() {
         this.quizRecords = new HashMap<>();
         loadQuizRecords(); // Load existing quiz records
     }
 
-    public void addQuizRecord(QuziRecord record) {
+    public void addQuizRecord(QuizRecord record) {
         // Add a new QuizRecord to the list associated with the user's ID
         quizRecords.computeIfAbsent(record.getUserId(), k -> new ArrayList<>()).add(record);
         saveQuizRecords(); // Save updated records to disk
@@ -34,7 +34,7 @@ public class Summary implements Serializable {
         try (ObjectInputStream ois = new ObjectInputStream(new FileInputStream("quizRecords.ser"))) {
             Object readObject = ois.readObject();
             if (readObject instanceof Map) {
-                quizRecords = (Map<String, List<QuziRecord>>) readObject;
+                quizRecords = (Map<String, List<QuizRecord>>) readObject;
             }
         } catch (IOException | ClassNotFoundException e) {
             System.out.println("No existing quiz records found. Starting fresh.");
@@ -43,8 +43,8 @@ public class Summary implements Serializable {
     }
 
     public void printDetailedReview(String userId, String quizId) {
-        List<QuziRecord> records = quizRecords.getOrDefault(userId, Collections.emptyList());
-        QuziRecord record = records.stream()
+        List<QuizRecord> records = quizRecords.getOrDefault(userId, Collections.emptyList());
+        QuizRecord record = records.stream()
                 .filter(r -> r.getQuizId().equals(quizId))
                 .findFirst()
                 .orElse(null);
@@ -79,11 +79,11 @@ public class Summary implements Serializable {
 
     public void printAllUserIdsAndQuizIds() {
         System.out.println("Available User IDs and their Quiz IDs:");
-        for (Map.Entry<String, List<QuziRecord>> entry : quizRecords.entrySet()) {
+        for (Map.Entry<String, List<QuizRecord>> entry : quizRecords.entrySet()) {
             String userId = entry.getKey();
-            List<QuziRecord> records = entry.getValue();
+            List<QuizRecord> records = entry.getValue();
             System.out.println("User ID: " + userId);
-            for (QuziRecord record : records) {
+            for (QuizRecord record : records) {
                 System.out.println("\tQuiz ID: " + record.getQuizId());
             }
             System.out.println("----------------------------");

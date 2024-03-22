@@ -3,7 +3,7 @@ import java.io.*;
 import java.util.*;
 
 /**
- * This class represents multi-user. It has methods relating to save username which consists of full name and date of birth(month and day). I also added some methods with the same name but needing parameter for testing.
+ * This class represents multi-user. It has methods relating to save username which consists of full name and date of birth(day and month). I also added some methods with the same name but needing parameter for testing.
  *
  * @author Everest Tian(Yueran Tian)
  */
@@ -187,7 +187,7 @@ public class Multi_user {
     /**
      * This method checks whether the birthday input is valid and not empty.
      *
-     * @return a string of date of birth(month and day)
+     * @return a string of date of birth(day and month)
      */
     // method to check if birth of date is valid
     public static String validBirthday() {
@@ -198,7 +198,7 @@ public class Multi_user {
         do {
             try {
                 // prompt to enter the date of birth with example
-                System.out.println("Please enter your date of birth (month and day) \n eg. \"0908\".");
+                System.out.println("Please enter your date of birth (day and month) \n eg. \"0908\".");
 
                 // get use's input from keyboard
                 dateOfBirth = myScanner.nextLine();
@@ -225,8 +225,8 @@ public class Multi_user {
 
     /**
      * This is a method taking birthday as a parameter to be used for testing specifically
-     * @param dateOfBirth represents the birthday(month and day) of user
-     * @return a string of date of birth(month and day)
+     * @param dateOfBirth represents the birthday(day and month) of user
+     * @return a string of date of birth(day and month)
      */
     // method to check if birth of date is valid
     public static String validBirthday(String dateOfBirth) {
@@ -251,7 +251,7 @@ public class Multi_user {
      * This method creates a file whose name is username when creating instance objects.
      * @param firstname represents the first name of user
      * @param lastname represents the last name of user
-     * @param birthday represents the date of birth(month and day)
+     * @param birthday represents the date of birth(day and month)
      */
     // method to save the inputs of name and birthday to a file whose name is username
     public static void storeUsername(String firstname, String lastname, String birthday) {

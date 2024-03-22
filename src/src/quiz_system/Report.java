@@ -3,7 +3,7 @@ package src.quiz_system;
 import java.util.Scanner;
 
 class Report {
-    public static void main(String[] args) {
+    public static void showLog() {
         src.quiz_system.Summary summary = new src.quiz_system.Summary();
         summary.printAllUserIdsAndQuizIds();
 

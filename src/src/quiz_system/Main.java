@@ -23,6 +23,7 @@ public class Main {
             System.out.println("  6. Generate Paper Quiz");
             System.out.println("  7. Run Quiz");
             System.out.println("  8. Run Revision Quiz");
+            System.out.println("  9. Show log of the quizzes");
             System.out.print("Enter your choice: ");
             int choice = 0;
             try{
@@ -63,6 +64,10 @@ public class Main {
                 case 8:
                     Revision revision = new Revision(questions);
                     revision.startRevision();
+                    break;
+                case 9:
+                    Report.showLog();
+                    break;
                 default:
                     System.out.println("Invalid choice. Please enter a number between 1 and 8.");
             }

@@ -114,10 +114,10 @@ public class Quiz {
         String userId = user.getId(); // Get the user ID
         String quizId = "Quiz_" + System.currentTimeMillis(); // Generate a quiz ID based on the current time or use another method
         // Create a QuizRecord object
-        QuziRecord quizRecord = new QuziRecord(userId, quizId, totalTime / 1000, score, questions); // Note: convert total time to seconds
+        QuizRecord quizRecord = new QuizRecord(userId, quizId, totalTime / 1000, score, questions); // Note: convert total time to seconds
         saveQuizResult(quizRecord);
     }
-    private void saveQuizResult(QuziRecord quizRecord) {
+    private void saveQuizResult(QuizRecord quizRecord) {
         // Directly use the Summary instance to add and save the quiz record
         this.summary.addQuizRecord(quizRecord);
     }
